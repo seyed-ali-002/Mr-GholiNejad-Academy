@@ -1,0 +1,101 @@
+{% extends 'layout/header-footer.html' %}
+{% load static %}
+
+{% block title %}
+    نظرات دانشجویان
+{% endblock %}
+
+{% block bread_crumb_title %}
+    نظرات دانشجویان
+{% endblock %}
+
+{% block bread_crumb_page %}
+    نظرات دانشجویان
+{% endblock %}
+
+{% block content %}
+    <main id="main">
+        <section id="testimonials" class="section-bg">
+            <div class="container" data-aos="fade-up">
+                <header class="section-header">
+                    <h3>نظرات دانشجویان</h3>
+                </header>
+                <div class="owl-carousel testimonials-carousel">
+                    {% for testimonial in testimonials %}
+                        <div class="testimonial-item">
+                            <h3>{{ testimonial.full_name }}</h3>
+
+                            {% if testimonial.rating == 5 %}
+                                <h4>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </h4>
+                            {% elif testimonial.rating == 4 %}
+                                <h4>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </h4>
+                            {% elif testimonial.rating == 3 %}
+                                <h4>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </h4>
+                            {% elif testimonial.rating == 2 %}
+                                <h4>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </h4>
+                            {% elif testimonial.rating == 1 %}
+                                <h4>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star"></i>
+                                </h4>
+                            {% endif %}
+
+                            <a href="{% url 'course-detail' testimonial.course.slug %}">{{ testimonial.course.title }}</a>
+
+
+                            <p>
+                                <img
+                                        src="{% static 'template/img/quote-sign-left.png' %}"
+                                        class="quote-sign-left"
+                                        alt=""
+                                />
+                                {{ testimonial.comment }}
+                                <img
+                                        src="{% static 'template/img/quote-sign-right.png' %}"
+                                        class="quote-sign-right"
+                                        alt=""
+                                />
+                            </p>
+                        </div>
+                    {% endfor %}
+
+
+                </div>
+            </div>
+        </section>
+        <section id="call-to-action" style="--call-to-action-image:url({{ slider.first.image.image.url }})">
+            <div class="container text-center" data-aos="zoom-in">
+                <h3>{{ slider.first.title }}</h3>
+                <p>{{ slider.first.text }}</p>
+                <a class="cta-btn" href="{{ slider.first.button_link }}">{{ slider.first.button_title }}</a>
+            </div>
+        </section>
+    </main>
+{% endblock %}

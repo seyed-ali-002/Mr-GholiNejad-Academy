@@ -1,0 +1,51 @@
+{% load static %}
+{% load render_partial %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <title>{% block title %}{% endblock %}</title>
+    <!-- HTML5 Shim and Respond.js IE11 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 11]>
+    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <!-- Meta -->
+    <meta charset="utf-8"/>
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui"
+    />
+    {% if  request.path == 'admin-panel-safe/' or request.path == 'admin-panel-safe/index' or request.path == 'admin-panel-safe/dashboard' %}
+        {% render_partial 'index.views.MetaTagsPartialView' %}
+    {% else %}
+        <meta content="{% block description %}محمد قلی نژاد ایتا{% endblock %}" name="description"/>
+        <meta content="{% block keywords %}{% endblock %}" name="keywords"/>
+    {% endif %}
+    <meta name="author" content="Seyed-Ali-Alhosseini"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <!-- Favicon icon -->
+    <link rel="icon" href="{% static 'template/img/mrgholinejad-icon.png' %}" type="image/x-icon"/>
+
+    <!-- vendor css -->
+    <link rel="stylesheet" href="{% static 'admin-panel/css/style.css' %}"/>
+</head>
+
+<!-- [ auth-signup ] start -->
+<body dir="rtl" class="iran-sans-web">
+<div class="auth-wrapper">
+    <div class="auth-content">
+        <div class="card">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+<!-- [ auth-signup ] end -->
+
+<!-- Required Js -->
+<script src="{% static 'admin-panel/js/vendor-all.min.js' %}"></script>
+<script src="{% static 'admin-panel/js/plugins/bootstrap.min.js' %}"></script>
+<script src="{% static 'admin-panel/js/ripple.js' %}"></script>
+<script src="{% static 'admin-panel/js/pcoded.min.js' %}"></script>
+</body>
+</html>

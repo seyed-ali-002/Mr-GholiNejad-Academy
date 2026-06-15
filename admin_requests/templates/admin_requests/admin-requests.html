@@ -1,0 +1,73 @@
+{% extends 'layout/header-footer.html' %}
+{% load widget_tweaks %}
+{% load jalali_tags %}
+
+{% block title %}
+    درخواست های استخدام ادمین
+{% endblock %}
+
+{% block bread_crumb_title %}
+    لیست استخدام ادمین
+{% endblock %}
+
+{% block bread_crumb_page %}
+    استخدام ادمین
+{% endblock %}
+
+{% block content %}
+
+    <div class="container-fluid mb-4">
+        <row class="mt-3 pt-2 mx-3 px-4">
+            <a class="btn btn-primary mt-4 mx-4" href="{% url 'new-admin-request' %}">استخدام ادمین</a>
+        </row>
+        <div
+                class="container-fluid row px-5 py-3"
+                data-aos="fade-up"
+                data-aos-delay="200"
+        >
+
+            {% for request in requests %}
+                <div class="col-sm-12 col-md-6 col-lg-4 p-2 my-2 d-flex">
+                    <div class="col border rounded-3 p-4 shadow">
+                        <h5><a class="text-danger"
+                               href="{% url 'admin-request' request.id %}">{{ request.title|truncatechars:40 }}</a></h5>
+                        <div>
+                            <p class="text-primary">{{ request.company_name|truncatechars:60 }}
+                                - {{ request.approved_date|to_jalali }}</p>
+                            <p class="text-success-g">
+                                <i class="fa fa-dollar"></i>
+                                {{ request.price }} - {{ request.working_time }}
+                            </p>
+                            <p>{{ request.description|truncatechars:135 }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="row" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-lg-12 Page navigation">
+                    <nav id="courses-flters">
+
+                        {% if page_obj.has_previous %}
+                            <a href="?page={{ page_obj.previous_page_number }}"> « </a>
+                        {% endif %}
+
+                        {% if page_obj.paginator.count > 12 %}
+                            {% for page in page_obj.paginator %}
+                                <a href="?page={{ page.number }}"{% if page_obj.number == page.number %}
+                                   class="filter-active"
+                                {% endif %}
+                                > {{ page.number }} </a>
+                            {% endfor %}
+                        {% endif %}
+                        {% if page_obj.has_next %}
+                            <a href="?page={{ page_obj.next_page_number }}"> » </a>
+                        {% endif %}
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+

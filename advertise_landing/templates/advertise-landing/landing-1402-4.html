@@ -1,0 +1,216 @@
+{% load render_partial %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <title>لندینگ - کسب درآمد سریع</title>
+
+    {% if  request.path == '/' or request.path == '/index' or request.path == '/home' %}
+        {% render_partial 'index.views.MetaTagsPartialView' %}
+    {% else %}
+        <meta content="{% block description %}محمد قلی نژاد ایتا{% endblock %}" name="description"/>
+        <meta content="{% block keywords %}{% endblock %}" name="keywords"/>
+    {% endif %}
+    <meta name="author" content="Seyed-Ali-Alhosseini"/>
+
+
+    <!-- Favicons -->
+    <link rel="icon" href="{% static 'template/img/mrgholinejad-icon.png' %}" type="image/x-icon"/>
+    <!-- Vendor CSS Files -->
+    <link
+            href="{% static 'template/vendor/bootstrap/css/bootstrap.min.css' %}"
+            rel="stylesheet"
+    />
+    <link href="{% static 'template/vendor/icofont/icofont.min.css' %}" rel="stylesheet"/>
+    <link
+            href="{% static 'template/vendor/font-awesome/css/font-awesome.min.css' %}"
+            rel="stylesheet"
+    />
+    <link href="{% static 'template/vendor/ionicons/css/ionicons.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'template/vendor/animate.css/animate.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'template/vendor/venobox/venobox.css' %}" rel="stylesheet"/>
+    <link
+            href="{% static 'template/vendor/owl.carousel/assets/owl.carousel.min.css' %}"
+            rel="stylesheet"
+    />
+    <link href="{% static 'template/vendor/aos/aos.css' %}" rel="stylesheet"/>
+    <!-- Template Main CSS File -->
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css"/>
+    <link href="{% static 'template/css/style.css' %}" rel="stylesheet"/>
+</head>
+
+<body dir="rtl">
+
+
+<div class="container my-5">
+    <nav class="d-flex justify-content-between" data-aos="fade-up" data-aos-duration="900">
+        <ul class="d-flex gap-2 col-lg-8 ul-landing">
+            <li class="h5"><a href="#video">مشاهده ویدیو</a></li>
+            <li class="h5"><a href="{% url 'courses' %}">دوره ها</a></li>
+        </ul>
+        <h2 class="col-lg-2 fw-bold"><a class="text-dark" href="">آکادمی قلی نژاد</a></h2>
+    </nav>
+    <div class="row">
+        <div
+                class="col-lg-6 d-flex flex-column align-items-center justify-content-center" data-aos="fade-left"
+                data-aos-duration="1500"
+        >
+            <h2>
+                محمد قلی نژاد - کسب درآمد سریع
+            </h2>
+            <p>
+                متن تستی لندینگ تبلیغات - آکادمی قلی نژاد
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <div class="p-5 img-blending" style="--img:url('{% static 'template/img/main-banner.jpg' %}');--pos:center"
+                 data-aos="fade-right" data-aos-duration="1500">
+                {#                <img class="img-landing" data-aos="fade-right" data-aos-duration="1500"#}
+                {#                     src="{% static 'template/img/main-banner.jpg' %}" alt="landing image">#}
+            </div>
+        </div>
+    </div>
+
+    <div class="row my-5 d-flex flex-column justify-content-center align-items-center text-center">
+        <div class="my-4">
+            <h4 class="p-4 bg-warning text-dark rounded-2" data-aos="fade-up" data-aos-duration="1500">
+                <i class="fa fa-video-camera"></i>
+                ویدیوی کسب درآمد سریع
+                <i class="fa fa-arrow-down"></i>
+            </h4>
+        </div>
+        <div class="my-4" id="video">
+            <h4 class="p-4 bg-danger text-light rounded-2" data-aos="fade-up" data-aos-duration="1500">
+                <i class="fa fa-close"></i>
+                اگر از وضعیت فعلی خود راضی هستید یا درآمد بالاتر از 50
+                میلیون تومن در ماه دارید این ویدیو رو نبینید
+                <i class="fa fa-close"></i>
+            </h4>
+        </div>
+        <div class="w-50" data-aos="flip-up" data-aos-duration="1500">
+            <video
+                    id="player"
+                    playsinline
+                    controls
+                    data-poster="/assets/img/about-vision.jpg"
+            >
+                <source
+                        src="/assets/video/I Wake Up-1.mp4"
+                        type="video/mp4"
+                />
+            </video>
+        </div>
+        <div class="my-4">
+            <a class="btn btn-primary" href="" data-aos="zoom-out-up" data-aos-duration="1500">رفتن به صفحه دوره</a>
+        </div>
+    </div>
+
+    {#    <div class="row my-5">#}
+    {#        <div class="col-lg-6">#}
+    {#            <div class="p-5 img-blending" style="--img:url('{% static 'template/img/mrgholinejad.jpg' %}');--pos:0 -30%">#}
+    {#                <img class="img-landing" data-aos="fade-left" data-aos-duration="1500"#}
+    {#                     src="{% static 'template/img/mrgholinejad.jpg' %}" alt="landing image">#}
+    {#            </div>#}
+    {#        </div>#}
+    {#        <div#}
+    {#                class="col-lg-6 d-flex flex-column align-items-center justify-content-center"#}
+    {#        >#}
+    {#            <h2 data-aos="fade-right" data-aos-duration="1500">#}
+    {#                محمد قلی نژاد - کسب درآمد سریع#}
+    {#            </h2>#}
+    {#            <p data-aos="fade-up" data-aos-duration="1500">#}
+    {#                میتونی با گوشی که توی دستت داری پول در بیاری؟#}
+    {#            </p>#}
+    {#        </div>#}
+    {#    </div>#}
+    {#    <div class="row my-5">#}
+    {#        <div#}
+    {#                class="col-lg-6 d-flex flex-column align-items-center justify-content-center"#}
+    {#        >#}
+    {#            <h2 data-aos="fade-left" data-aos-duration="1500">#}
+    {#                محمد قلی نژاد - کسب درآمد سریع#}
+    {#            </h2>#}
+    {#            <p data-aos="fade-up" data-aos-duration="1500">#}
+    {#                میتونی با گوشی که توی دستت داری پول در بیاری؟#}
+    {#            </p>#}
+    {#        </div>#}
+    {#        <div class="col-lg-6">#}
+    {#            <div class="p-5 img-blending" style="--img:url('{% static 'template/img/mrgholinejad-2.jpg' %}');--pos:0 20%">#}
+    {#                <img class="img-landing" data-aos="fade-right" data-aos-duration="1500"#}
+    {#                     src="{% static 'template/img/mrgholinejad-2.jpg' %}" alt="landing image">#}
+    {#            </div>#}
+    {#        </div>#}
+    {#    </div>#}
+    {##}
+    {#    <div class="row my-5">#}
+    {#        <div#}
+    {#                class="col-lg-6 d-flex align-items-center justify-content-center"#}
+    {#        >#}
+    {#            <h2 data-aos="fade-up" data-aos-delay="700">#}
+    {#                کسب درآمد سریع - محمد قلی نژاد#}
+    {#            </h2>#}
+    {#            <p data-aos="fade-up" data-aos-delay="700">#}
+    {#                We are team of talented designers making websites with Bootstrap#}
+    {#            </p>#}
+    {#        </div>#}
+    {#        <div class="col-lg-6">#}
+    {#            <form#}
+    {#                    action=""#}
+    {#                    class="sign-up-form d-flex flex-column justify-content-center align-content-center"#}
+    {#                    data-aos="fade-up"#}
+    {#                    data-aos-delay="700"#}
+    {#            >#}
+    {#                <label class="form-label form-text" for="first_name">نام</label>#}
+    {#                <input#}
+    {#                        type="text"#}
+    {#                        class="form-control"#}
+    {#                        placeholder="نام"#}
+    {#                        id="first_name"#}
+    {#                />#}
+    {##}
+    {#                <label class="form-label form-text" for="last_name">نام خانوادگی</label>#}
+    {#                <input#}
+    {#                        type="text"#}
+    {#                        class="form-control"#}
+    {#                        placeholder="نام خانوادگی"#}
+    {#                        id="last_name"#}
+    {#                />#}
+    {#                <label class="form-label form-text" for="phone">شماره تلفن</label>#}
+    {#                <input#}
+    {#                        type="text"#}
+    {#                        class="form-control"#}
+    {#                        placeholder="شماره تلفن"#}
+    {#                        id="phone"#}
+    {#                />#}
+    {#                <label class="form-label form-text" for="select">علت</label>#}
+    {#                <input#}
+    {#                        type="text"#}
+    {#                        class="form-control"#}
+    {#                        placeholder="شماره تلفن"#}
+    {#                        id="phone"#}
+    {#                />#}
+    {##}
+    {#                <input type="submit" class="btn btn-primary" value="Sign up"/>#}
+    {#            </form>#}
+    {#        </div>#}
+    {#    </div>#}
+</div>
+
+<a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+<div id="preloader"></div>
+
+<!-- Vendor JS Files -->
+<script src="{% static 'template/vendor/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'template/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'template/vendor/jquery.easing/jquery.easing.min.js' %}"></script>
+<script src="{% static 'template/vendor/waypoints/jquery.waypoints.min.js' %}"></script>
+<script src="{% static 'template/vendor/counterup/counterup.min.js' %}"></script>
+<script src="{% static 'template/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+<script src="{% static 'template/vendor/venobox/venobox.min.js' %}"></script>
+<script src="{% static 'template/vendor/owl.carousel/owl.carousel.min.js' %}"></script>
+<script src="{% static 'template/vendor/aos/aos.js' %}"></script>
+<!-- Template Main JS File -->
+<script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+<script src="{% static 'template/js/main.js' %}"></script>
+</body>
+</html>

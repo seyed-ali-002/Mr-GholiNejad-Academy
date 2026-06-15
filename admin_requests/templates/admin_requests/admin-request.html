@@ -1,0 +1,103 @@
+{% extends 'layout/header-footer.html' %}
+{% load jalali_tags %}
+{% load static %}
+
+{% block title %}
+    استخدام ادمین - {{ admin_request.title }}
+{% endblock %}
+
+{% block bread_crumb_title %}
+    استخدام ادمین شرکت " {{ admin_request.company_name }} "
+{% endblock %}
+
+{% block bread_crumb_page %}
+    <a href="{% url 'admin-requests' %}">استخدام ادمین</a> / {{ admin_request.id }}
+{% endblock %}
+
+{% block content %}
+    <main id="main">
+        <!-- End Breadcrumbs Section -->
+        <section class="inner-page mb-5">
+            <!-- ======= Portfolio Details Section ======= -->
+            <section class="portfolio-details">
+                <div class="container">
+                    <div class="portfolio-details-container">
+
+                        <div class="owl-carousel portfolio-details-carousel">
+                            <img
+                                    src="{% static 'template/img/Admin-Banner.jpg' %}"
+                                    class="img-fluid"
+                                    alt="{{ post.image }}"
+                            />
+                        </div>
+
+
+                        <div class="portfolio-info">
+                            <h3>استخدام ادمین با شرایط زیر :</h3>
+                            <ul>
+                                <li><strong>شرکت یا مجموعه : </strong>{{ admin_request.company_name }}</li>
+                                {% if admin_request.company_link %}
+                                    <li><strong>لینک مجموعه : </strong>{{ admin_request.company_link }}</li>
+                                {% endif %}
+                                <li><strong>ساعات کاری : </strong>{{ admin_request.working_time }}</li>
+                                <li><strong>قیمت پیشنهادی : </strong>{{ admin_request.price }}</li>
+                                <li><strong>راه ارتباطی : </strong>{{ admin_request.contact }}</li>
+                                <li><strong>تاریخ انتشار
+                                    : </strong>{{ admin_request.approved_date|to_jalali:'14%y/%m/%d' }}</li>
+                                <li>
+                                    <a href="#!" onclick="copy_link()">
+                                        <i class="ion-android-share-alt"></i> اشتراک گذاری
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-description">
+                        <h2>{{ admin_request.title }}</h2>
+                    </div>
+
+                    <div class="custom-card row justify-content-center my-4">
+                        <p>
+                            توضیحات :
+                            <br>
+                            <br>
+                            {{ admin_request.description|linebreaksbr }}
+                        </p>
+                    </div>
+                    <h4 class="text-center py-2 fw-bold">پیشنهاد ادمینی</h4>
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 custom-card">
+                        {% for request in random_requests %}
+                            <a href="{% url 'admin-request' request.id %}" class="text-dark">
+                                <div class="col">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-danger">{{ request.title }}</h6>
+                                            <br>
+                                            <p class="text-primary">{{ request.company_name|truncatechars:60 }}
+                                                - {{ request.approved_date|to_jalali }}</p>
+                                            <p class="text-success-g">
+                                                <i class="fa fa-dollar"></i>
+                                                {{ request.price }} - {{ request.working_time }}
+                                            </p>
+                                            <p>{{ request.description|truncatechars:135 }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+
+                        {% endfor %}
+
+
+                    </div>
+                </div>
+            </section>
+            <!-- End Portfolio Details Section -->
+        </section>
+    </main>
+{% endblock %}
+
+{% block footer_reference %}
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% endblock %}
+

@@ -1,0 +1,68 @@
+{% extends 'admin_layout/header-nav-admin.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% load jalali_tags %}
+
+{% block header_reference %}
+    <link rel="stylesheet" href="{% static 'admin/jquery.ui.datepicker.jalali/themes/base/jquery-ui.min.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="row align-items-center justify-content-between px-3">
+        <h5>
+            برگزاری دوره جدید
+        </h5>
+    </div>
+    <br>
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="row">
+            {% for field in form %}
+                {% if field.name == 'category' %}
+                    <div class="form-group col-xl-5">
+                        <label for="id_{{ field.name }}" class="form-label">{{ field.label }}</label>
+                        {% render_field field class="form-select btn border py-2 px-4 my-4 text-center" %}
+                    </div>
+                {% elif field.name == 'level' %}
+                    <div class="form-group col-xl-5">
+                        <label for="id_{{ field.name }}" class="form-label">{{ field.label }}</label>
+                        {% render_field field class="form-select btn border py-2 px-4 my-4 text-center" %}
+                    </div>
+                {% elif field.name == 'description' %}
+                    <div class="form-group col-xl-5 django-ckeditor-widget">
+                        <label for="id_{{ field.name }}" class="form-label">{{ field.label }}</label>
+                        {% render_field field type="textarea" class="form-text border p-2 my-4" rows=8 %}
+                    </div>
+                {% elif field.name == 'price' %}
+                    <div class="form-group col-xl-5 my-4">
+                        <label for="id_{{ field.name }}" class="form-label">{{ field.label }} (تومان) </label>
+                        {% render_field field type="number" class="form-control py-2 px-4" %}
+                    </div>
+                {% elif field.name == 'images' %}
+                    <div class="form-group col-xl-5">
+                        <label for="id_{{ field.name }}" class="form-label">{{ field.label }}</label>
+                        {% render_field field class="form-select btn border py-2 px-4 my-4 text-center" %}
+                    </div>
+                {% elif field.name == 'started_at' %}
+                    <div class="form-group col-xl-5">
+                        <label for="id_{{ field.name }}" class="form-label">{{ field.label }}</label>
+                        {% render_field field value="1401/08/14" class="jalali_date-date p-2 my-4 mx-3" %}
+                    </div>
+                {% else %}
+                    <div class="form-group col-xl-5 my-4">
+                        <label for="id_{{ field.name }}" class="form-label">{{ field.label }}</label>
+                        {% render_field field class="form-control" rows=6 %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <div class="form-group col-xl-2 my-3">
+                <input type="submit" class="btn btn-primary" value="برگزاری دوره">
+            </div>
+        </div>
+    </form>
+{% endblock %}
+{% block footer_reference %}
+    <script src="{% static 'admin/js/django_jalali.min.js' %}"></script>
+    <script type="text/javascript" src="{% static "ckeditor/ckeditor-init.js" %}"></script>
+    <script type="text/javascript" src="{% static "ckeditor/ckeditor/ckeditor.js" %}"></script>
+{% endblock %}

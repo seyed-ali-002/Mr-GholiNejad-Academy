@@ -1,0 +1,61 @@
+{% extends 'layout/header-footer.html' %}
+{% load widget_tweaks %}
+
+{% block title %}
+    ثبت درخواست استخدام ادمین
+{% endblock %}
+
+{% block bread_crumb_title %}
+    ثبت استخدام ادمین
+{% endblock %}
+
+{% block bread_crumb_page %}
+    ثبت استخدام ادمین
+{% endblock %}
+
+{% block content %}
+    <main id="main">
+        <section id="contact" class="{% if team %}section-bg{% endif %}">
+            <div class="container" data-aos="fade-up">
+                <div class="section-header">
+                    <h3>ثبت درخواست استخدام ادمین</h3>
+                    <p>
+                        اگر به ادمین های آموزش دیده برای مدیریت و یا پاسخگویی پیج یا کانال نیاز دارید، فرم درخواست ادمین
+                        را پر کنید و بهترین ادمین ها با شما تماس خواهند گرفت
+                    </p>
+                </div>
+            </div>
+            <form class="container email-form" id="wanted_form" method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    {% if field.errors %}
+                        <p class="alert alert-danger">
+                            {{ field.errors }}
+                        </p>
+                    {% endif %}
+                    <div class="my-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">
+                            {{ field.label }}
+                        </label>
+                        {% if field.name == 'price' or field.name == 'working_time' %}
+                            {% render_field field class='form-select' %}
+                        {% else %}
+                            {% render_field field class='form-control' rows='3' %}
+                        {% endif %}
+
+                    </div>
+                {% endfor %}
+                {% if field.errors %}
+                    <p class="alert alert-danger">لطفا خطاهای بالا را اصلاح کنید</p>
+                {% endif %}
+                <div class="text-center">
+                    <button type="submit" id="submit_form"
+                            class="btn btn-success mb-4">
+                        ثبت درخواست
+                    </button>
+                </div>
+            </form>
+            </div>
+        </section>
+    </main>
+{% endblock %}

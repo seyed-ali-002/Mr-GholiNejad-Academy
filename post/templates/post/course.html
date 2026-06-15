@@ -1,0 +1,338 @@
+{% extends 'layout/header-footer.html' %}
+{% load static %}
+{% load thumbnail %}
+{% load jalali_tags %}
+{% load myfilters %}
+{% load humanize %}
+
+{% block title %}
+    {{ course.title }}
+{% endblock %}
+
+{% block header_reference %}
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css"/>
+{% endblock %}
+
+{% block bread_crumb_title %}
+    {{ course.title }}
+{% endblock %}
+
+{% block bread_crumb_page %}
+    {{ course.slug }}
+{% endblock %}
+
+{% block content %}
+
+    <main id="main">
+        <!-- End Breadcrumbs Section -->
+        <section class="inner-page mb-5">
+            <!-- ======= Portfolio Details Section ======= -->
+            <section class="portfolio-details">
+                <div class="container">
+                    <div class="portfolio-details-container">
+
+                        <div class="owl-carousel portfolio-details-carousel">
+                            {% for image in course.images.all %}
+                                {% thumbnail image.image '1288x600' as course_image %}
+                                    <img
+                                            src="{{ course_image.url }}"
+                                            class="img-fluid"
+                                            alt="{{ course_image }}"
+                                    />
+                                {% empty %}
+                                    <img
+                                            src="{{ course.image.image.url }}"
+                                            class="img-fluid"
+                                            alt="{{ course.image }}"
+                                    />
+                                {% endthumbnail %}
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="portfolio-info">
+                            <h3>{{ course.title }}</h3>
+                            <ul>
+                                <li><strong>دسته بندی : </strong>{{ course.category }}</li>
+                                {% if course.teacher %}
+                                    <li><strong>مدرس : </strong>{{ course.teacher }}</li>
+                                {% endif %}
+                                <li><strong>ظرفیت دوره : </strong>{{ course.total_number_of_students }}</li>
+                                {% if course.level == 'مقدماتی' %}
+                                    <li><strong>سطح دوره : </strong><span
+                                            class="alert-success p-2 rounded-2">{{ course.level }}</span></li>
+                                {% elif course.level == 'متوسط' %}
+                                    <li><strong>سطح دوره : </strong><span
+                                            class="alert-warning p-2 rounded-2">{{ course.level }}</span></li>
+                                {% elif course.level == 'پیشرفته' %}
+                                    <li><strong>سطح دوره : </strong><span
+                                            class="alert-danger p-2 rounded-2">{{ course.level }}</span></li>
+                                {% endif %}
+                                <li><strong>تاریخ شروع دوره
+                                    : </strong>{{ course.started_at.date|to_jalali:'14%y/%m/%d' }}</li>
+                                <li>
+                                <li><strong>قیمت دوره
+                                    : </strong>
+                                    {% if course.price == 0 %}
+                                        <span class="text-success">رایگان</span>
+                                    {% else %}
+                                        {% if course.discount_percent == 0 %}
+                                            {{ course.price|floatformat:1|intcomma|cut:'.0' }} تومان
+                                        {% else %}
+                                            <del class="btn-danger p-1 rounded mx-3 my-4">
+                                                {{ course.price|floatformat:1|intcomma|cut:'.0' }} تومان
+                                            </del>
+                                            {{ course.discounted_price|floatformat:1|intcomma|cut:'.0' }} تومان
+
+                                        {% endif %}
+                                    {% endif %}
+                                </li>
+                                <li>
+                                    {% if purchased == 1 %}
+                                        <p class="alert-success p-2 text-center rounded-2">
+                                            قبلا ثبت نام کرده‌اید
+                                            <i class="fa fa-check"></i>
+                                        </p>
+                                    {% else %}
+                                        <a onclick="addToCart({{ course.id }})" class="btn btn-primary">
+                                            <i class="fa fa-users"></i> ثبت نام در دوره <i class="fa fa-plus"></i>
+                                        </a>
+                                    {% endif %}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="portfolio-description">
+                        <h2>{{ course.title }}</h2>
+                        <p>{{ course.description|safe }}</p>
+                    </div>
+
+                    <div class="custom-card row justify-content-center my-4">
+                        <h5 class="border-bottom border-dark text-center p-4">
+                            ویدیو های دوره
+                        </h5>
+                        <!-- plyr.io -->
+                        {% if course.videos.count > 0 %}
+                            {% for videos in course.videos.all %}
+                                <div class="w-50 my-2">
+                                    <video
+                                            id="player"
+                                            playsinline
+                                            controls
+                                            data-poster="/assets/img/about-vision.jpg"
+                                    >
+                                        <source
+                                                src="/assets/video/I Wake Up-1.mp4"
+                                                type="video/mp4"
+                                        />
+                                    </video>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="alert alert-primary mt-2">هنوز ویدیویی وجود ندارد</p>
+                        {% endif %}
+
+
+                    </div>
+
+                    <!-- Other Courses -->
+                    <h4 class="text-center py-2 fw-bold">دوره های پیشنهادی</h4>
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 custom-card">
+
+                        {% for other_courses in courses %}
+                            {% if other_courses != course %}
+                                <a href="{% url 'course-detail' other_courses.slug %}" class="course-link">
+                                    <div class="col">
+                                        <div class="card h-100">
+                                            {% thumbnail other_courses.images.first.image '1920x1280' crop=center as others_image %}
+                                                <img
+                                                        src="{{ others_image.url }}"
+                                                        class="card-img-top"
+                                                        alt="{{ others_image }}"
+                                                />
+                                            {% endthumbnail %}
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ other_courses.title }}</h5>
+                                                <p class="card-text">
+                                                    {{ other_courses.description|truncatewords:14 }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            {% endif %}
+
+                        {% endfor %}
+
+
+                    </div>
+
+                    <!-- Comments -->
+
+                    <div class="card custom-card">
+                        <div class="card-body">
+                            <h4 class="mb-4">نظرات ({{ comments.count }})</h4>
+                            <ul class="row g-2" id="commentForm">
+                                <li>دیدگاه های نامرتبط به مطلب تایید نخواهد شد</li>
+                                <li>دیدگاه های فینگلیش تایید نخواهند شد</li>
+                                <li>
+                                    نظراتی که در آنها الفاظ ناپسند و نامناسب به کار رفته باشد
+                                    تایید نخواهد شد
+                                </li>
+                                <li>از درج دیدگاه های تکراری پرهیز نمایید</li>
+                            </ul>
+
+                            <form id="comment_form" method="post">
+                                {% csrf_token %}
+                                {% for field in comment_form %}
+                                    {% if field.errors %}
+                                        <p class="alert alert-danger">
+                                            {{ field.errors }}
+                                        </p>
+                                    {% endif %}
+                                    {% if field.name == "course" or field.name == "parent" %}
+                                        {{ field.as_hidden }}
+                                    {% else %}
+                                        <div class="mb-3">
+                                            {% if field.html_name == "check_box" %}
+                                                {{ field }}
+                                                <label for="{{ field.id_for_label }}" class="form-label">
+                                                    {{ field.label }}
+                                                </label>
+                                            {% else %}
+                                                <label for="{{ field.id_for_label }}" class="form-label">
+                                                    {{ field.label }}
+                                                </label>
+                                                {{ field }}
+                                            {% endif %}
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                                <input type="hidden" value="{{ course.slug }}" id="course_slug" name="courseSlug">
+                                {% if field.errors %}
+                                    <p class="alert alert-danger">لطفا خطاهای بالا را اصلاح کنید</p>
+                                {% endif %}
+                                <button onclick="sendCourseComment({{ course.id }})" id="submit_form"
+                                        class="btn btn-primary mb-4">
+                                    ارسال نظر
+                                </button>
+                            </form>
+
+                            <div class="card mb-3 custom-card">
+
+                                {% if comments %}
+                                    {% for comment in comments %}
+
+                                        {% if comment.parent is None %}
+                                            <div class="row">
+
+                                                <div class="col-md-2 d-md-block d-none">
+                                                    {% thumbnail comment.user.profile '1080x1080' crop=center as profile_image %}
+                                                        <img
+                                                                src="{{ profile_image.url }}"
+                                                                class="img-fluid img-rounded img-profile"
+                                                                alt="{{ profile_image }}"
+                                                        />
+                                                    {% empty %}
+                                                        <img
+                                                                src="{% static 'template/img/default-user-image.png' %}"
+                                                                class="img-fluid img-rounded img-profile"
+                                                                alt="user-default-profile"
+                                                        />
+                                                    {% endthumbnail %}
+                                                </div>
+
+                                                <div class="col-md-10">
+                                                    <div class="card-body">
+                                                        {% if comment.user %}
+                                                            <h5 class="card-title">{{ comment.user.get_full_name }}</h5>
+                                                        {% else %}
+                                                            <h5 class="card-title">{{ comment.name }}</h5>
+                                                        {% endif %}
+
+                                                        <p class="card-text">
+                                                            {{ comment.comment }}
+                                                        </p>
+                                                        <p class="card-text">
+                                                            <a onclick="fillParentId({{ comment.id }})"
+                                                               class="btn btn-warning">
+                                                                پاسخ
+                                                                <i class="ion-arrow-left-c"></i>
+                                                            </a>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+
+
+                                        {% for reply in comment.replies.all %}
+                                            {% if reply.approved %}
+                                                <div class="row justify-content-end my-3">
+                                                    <div class="col-md-2 d-md-block d-none">
+                                                        {% thumbnail reply.user.profile '1080x1080' crop=center as profile_image %}
+                                                            <img
+                                                                    src="{{ profile_image.url }}"
+                                                                    class="img-fluid img-rounded img-profile"
+                                                                    alt="{{ profile_image }}"
+                                                            />
+                                                        {% empty %}
+                                                            <img
+                                                                    src="{% static 'template/img/default-user-image.png' %}"
+                                                                    class="img-fluid img-rounded img-profile"
+                                                                    alt="user-default-profile"
+                                                            />
+                                                        {% endthumbnail %}
+                                                    </div>
+                                                    <div class="col-md-8 comment-margin">
+
+                                                        <div class="card-body">
+                                                            {% if reply.user %}
+                                                                <h5 class="card-title">{{ reply.user.get_full_name }}</h5>
+                                                            {% else %}
+                                                                <h5 class="card-title">{{ reply.name }}</h5>
+                                                            {% endif %}
+                                                            <p class="card-text">
+                                                            <span class="p-2 text-warning">
+                                                      در پاسخ به :
+                                                                {% if comment.user %}
+                                                                    {{ comment.user.get_full_name }}
+                                                                {% else %}
+                                                                    {{ comment.name }}
+                                                                {% endif %}
+                                                        </span>
+                                                            </p>
+                                                            <p class="card-text">
+                                                                {{ reply.comment }}
+                                                            </p>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+
+
+                                        {% endfor %}
+
+                                    {% endfor %}
+                                {% else %}
+                                    <h6 class="alert alert-primary">
+                                        نظری وجود ندارد ! اولین نفر باشید :)
+                                    </h6>
+                                {% endif %}
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- End Portfolio Details Section -->
+        </section>
+    </main>
+{% endblock %}
+
+{% block footer_reference %}
+    <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% endblock %}

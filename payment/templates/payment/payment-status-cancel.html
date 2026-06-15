@@ -1,0 +1,48 @@
+{% extends 'layout/header-footer.html' %}
+
+{% block title %}
+    جزییات پرداخت - لغو شده
+{% endblock %}
+
+{% block bread_crumb_page %}
+    جزییات پرداخت
+{% endblock %}
+
+{% block bread_crumb_title %}
+    پرداخت لغو شده
+{% endblock %}
+
+{% block content %}
+    <main id="main">
+        <!-- End Breadcrumbs Section -->
+        <section class="inner-page m-5 text-center">
+            <div class="alert alert-warning text-center p-4">
+                <h3 class="">
+                    پرداخت لغو شد
+                    <i class="fa fa-exclamation"></i>
+                </h3>
+                <hr>
+                <h5 class="text-danger">
+                    کد پیگیری :
+                    {% if ref_id %}
+                        {{ ref_id }}
+                    {% else %}
+                        ---
+                    {% endif %}
+                </h5>
+                <p>
+                    <i class="fa fa-bug"></i>
+                    پرداخت توسط
+                    <b>کاربر یا سایت پذیرنده</b>
+                    لغو شد،
+                    در صورت کسر مبلغ از حساب شما با پشتیبانی تماس بگیرید
+                    <i class="fa fa-wifi"></i>
+                </p>
+            </div>
+            <a href="{% url 'user-profile' %}" class="btn btn-warning my-2">
+                بازگشت به پنل کاربری
+                <i class="fa fa-arrow-left"></i>
+            </a>
+        </section>
+    </main>
+{% endblock %}

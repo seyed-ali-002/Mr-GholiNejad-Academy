@@ -1,0 +1,35 @@
+{% extends 'layout/header-footer.html' %} }
+{% load static %}
+
+{% block bread_crumb_title %}
+    خطای 404
+{% endblock %}
+{% block bread_crumb_page %}
+    404
+{% endblock %}
+
+{% block content %}
+    <main id="main">
+
+
+        <div class="custom-card row justify-content-center my-0">
+            <img
+                    src="{% static 'template/' %}img/404.png"
+                    alt="404 Not Found"
+                    class="img-fluid img-404"
+            />
+            <h2 class="my-5 mx-2 text-center">
+                خطای 402 : صفحه مورد نظر یافت نشد
+            </h2>
+            <h5 class="my-5 mx-2 text-center">
+                ممکن است صفحه‌ای که به دنبال آن می‌گردید حذف یا آدرس آن عوض شده باشد
+            </h5>
+            <h5 class="mx-2 text-center">
+                <a href="{% url 'home-page' %}">
+                    بازگشت به صفحه اصلی
+                </a>
+            </h5>
+        </div>
+    </main>
+    <!-- End #main -->
+{% endblock %}

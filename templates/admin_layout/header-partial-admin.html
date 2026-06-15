@@ -1,0 +1,196 @@
+{% load thumbnail %}
+<header class="navbar pcoded-header navbar-expand-lg navbar-light header-blue">
+    <div class="m-header flex-row-reverse">
+        <a href="#!" class="mob-toggler">
+            <i class="feather icon-more-vertical"></i>
+        </a>
+        <a href="{% url 'user-profile' %}" class="b-brand">
+            <h4 class="fanavari-b text-white">آکادمی قلی نژاد</h4>
+        </a>
+        <a class="mobile-menu" id="mobile-collapse" href="#!"><span></span></a>
+    </div>
+    <div class="collapse navbar-collapse">
+        <!-- Search-Bar Start -->
+        {#        <ul class="navbar-nav pr-0">#}
+        {#            <li class="nav-item">#}
+        {#                <a href="#!" class="pop-search"#}
+        {#                ><i class="feather icon-search"></i#}
+        {#                ></a>#}
+        {#                <div class="search-bar">#}
+        {#                    <input#}
+        {#                            type="text"#}
+        {#                            class="form-control border-0 shadow-none py-2 px-5"#}
+        {#                            placeholder="جستجو کنید"#}
+        {#                    />#}
+        {#                    <button type="button" class="close" aria-label="Close">#}
+        {#                        <span aria-hidden="true">&times;</span>#}
+        {#                    </button>#}
+        {#                </div>#}
+        {#            </li>#}
+        {#        </ul>#}
+        <!-- Search-Bar End -->
+
+        <ul class="navbar-nav mr-auto mt-1 ml-2">
+            <!-- Notifications Start -->
+            {% if notifications and request.user.permission == 'admin' %}
+                <li>
+                    <div class="dropdown">
+                        <a class="dropdown-toggle" href="#" data-toggle="dropdown"
+                        ><i class="icon feather icon-bell"></i
+                        ></a>
+                        <div class="dropdown-menu dropdown-menu-left notification">
+                            <div class="noti-head text-right">
+                                <div class="float-left">
+                                    <a href="#!" class="m-l-10 m-r-10"> خواندن همه </a>
+                                    <a href="#!"> پاک کردن همه </a>
+                                </div>
+                                <h6 class="d-inline-block m-b-0">اعلانات</h6>
+                            </div>
+                            <ul class="noti-body">
+                                <li class="n-title">
+                                    <p class="m-b-0">اعلان جدید</p>
+                                </li>
+                                <li class="notification">
+                                    <div class="media">
+                                        <img
+                                                class="img-radius"
+                                                src="assets/images/user/avatar-5.jpg"
+                                                alt="profile-notification-img"
+                                        />
+                                        <div class="media-body mr-2">
+                                            <p class="text-right">
+                                                <strong> احمد محمدی </strong>
+                                                <span class="n-time text-muted">
+                            5 دقیقه پیش
+                            <i class="icon feather icon-clock m-r-10"></i>
+                          </span>
+                                            </p>
+                                            <p class="text-right">یک ویدیوی جدید بارگذاری کرد</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="n-title">
+                                    <p class="m-b-0">چند لحظه قبل تر</p>
+                                </li>
+                                <li class="notification">
+                                    <div class="media">
+                                        <img
+                                                class="img-radius"
+                                                src="assets/images/user/avatar-5.jpg"
+                                                alt="profile-notification-img"
+                                        />
+                                        <div class="media-body mr-2">
+                                            <p class="text-right">
+                                                <strong> احمد محمدی </strong>
+                                                <span class="n-time text-muted">
+                            30 دقیقه پیش
+                            <i class="icon feather icon-clock m-r-10"></i>
+                          </span>
+                                            </p>
+                                            <p class="text-right">کاربر جدید در سایت ثبت نام کرد</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="notification">
+                                    <div class="media">
+                                        <img
+                                                class="img-radius"
+                                                src="assets/images/user/avatar-2.jpg"
+                                                alt="profile-notification-img"
+                                        />
+                                        <div class="media-body mr-2">
+                                            <p class="text-right">
+                                                <strong> میلاد رحمانی </strong>
+                                                <span class="n-time text-muted">
+                            45 دقیقه پیش
+                            <i class="icon feather icon-clock m-r-10"></i>
+                          </span>
+                                            </p>
+                                            <p class="text-right">کاربر جدید در سایت ثبت نام کرد</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="notification">
+                                    <div class="media">
+                                        <img
+                                                class="img-radius"
+                                                src="assets/images/user/avatar-1.jpg"
+                                                alt="profile-notification-img"
+                                        />
+                                        <div class="media-body mr-2">
+                                            <p class="text-right">
+                                                <strong> مینا کریمی </strong>
+                                                <span class="n-time text-muted">
+                            2 ساعت پیش
+                            <i class="icon feather icon-clock m-r-10"></i>
+                          </span>
+                                            </p>
+                                            <p class="text-right">یک پست جدید بارگذاری کرد</p>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="noti-footer">
+                                <a href="#!"> نمایش همه اعلانات </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            {% endif %}
+
+            <!-- Notifications End -->
+
+            <!-- Profile Start -->
+            <li>
+                <div class="dropdown drp-user">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                        <i class="feather icon-user"></i>
+                    </a>
+                    <div
+                            class="dropdown-menu dropdown-menu-left profile-notification"
+                    >
+                        <div class="pro-head">
+                            <p class="mb-0 text-right">
+                                {% thumbnail user.profile '100x100' as user_image %}
+                                    <img
+                                            src="{{ user_image.url }}"
+                                            class="img-fluid img-rounded"
+                                            alt="{{ user }}"
+                                    />
+                                {% empty %}
+                                    <img
+                                            src="{{ user.profile.url }}"
+                                            class="img-fluid img-rounded"
+                                            alt="{{ user }}"
+                                    />
+                                {% endthumbnail %}
+                                <span>{{ user.get_full_name }}</span>
+                            </p>
+                        </div>
+                        <ul class="pro-body text-right">
+                            <li>
+                                <a href="{% url 'user-profile' %}" class="dropdown-item">
+                                    <i class="feather icon-user"></i>
+                                    پروفایل کاربری
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'user-profile-edit' user.id %}" class="dropdown-item">
+                                    <i class="feather icon-edit-2"></i>
+                                    ویرایش پروفایل
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{% url 'logout' %}" class="dropdown-item">
+                                    <i class="feather icon-log-out"></i>
+                                    خروج
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
+            <!-- Profile End -->
+        </ul>
+    </div>
+</header>

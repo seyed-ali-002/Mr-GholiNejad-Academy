@@ -1,0 +1,107 @@
+{% load static %}
+{% load render_partial %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <title>{% block title %}{% endblock %}</title>
+    <!-- HTML5 Shim and Respond.js IE11 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 11]>
+    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <!-- Meta -->
+    <meta charset="utf-8"/>
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui"
+    />
+    {% if  request.path == 'admin-panel/' or request.path == 'admin-panel/index' or request.path == 'admin-panel/dashboard' %}
+        {% render_partial 'index.views.MetaTagsPartialView' %}
+    {% else %}
+        <meta content="{% block description %}محمد قلی نژاد ایتا{% endblock %}" name="description"/>
+        <meta content="{% block keywords %}{% endblock %}" name="keywords"/>
+    {% endif %}
+    <meta name="author" content="Seyed-Ali-Alhosseini"/>
+    <!-- Favicon icon -->
+    <link rel="icon" href="{% static 'template/img/mrgholinejad-icon.png' %}" type="image/x-icon"/>
+
+    <!-- vendor css -->
+    {% block header_reference %}{% endblock %}
+
+    <link rel="stylesheet" href="{% static 'admin-panel/css/style.css' %}"/>
+</head>
+
+<body dir="rtl" class="iran-sans-web">
+<!-- [ Pre-loader ] start -->
+<div class="loader-bg">
+    <div class="loader-track">
+        <div class="loader-fill"></div>
+    </div>
+</div>
+<!-- [ Pre-loader ] End -->
+
+<!-- [ navigation menu ] start -->
+{% render_partial 'admin_panel.views.NavbarPartialView' %}
+<!-- [ navigation menu ] end -->
+
+<!-- [ Header ] start -->
+{% render_partial 'admin_panel.views.HeaderPartialView' %}
+<!-- [ Header ] end -->
+
+<!-- [ Main Content ] start -->
+<div class="pcoded-main-container">
+    <div class="pcoded-content">
+        <!-- [ breadcrumb ] start -->
+        <div class="page-header">
+            <div class="page-block">
+                <div class="row align-items-center">
+                    <div class="col-md-12">
+                        <div class="page-header-title">
+                            <h5 class="mb-4">
+                                "{{ user.get_full_name }}"
+                                خوش آمدید
+                            </h5>
+                        </div>
+                        <ul class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a href="{% url 'user-profile' %}">پروفایل کاربری</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a href="{% block bread_crumb_url %}{% endblock %}">
+                                    {% block bread_crumb_page %}
+                                        صفحه داخلی
+                                    {% endblock %}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- [ breadcrumb ] end -->
+
+        <!-- [ Main Content ] start -->
+        <div class="row {% if request.path != '' %}card{% endif %} p-4">
+            {% block content %}{% endblock %}
+        </div>
+        <!-- [ Main Content ] end -->
+    </div>
+</div>
+<!-- [ Main Content ] end -->
+
+<!-- Required Js -->
+<script src="{% static 'admin-panel/js/vendor-all.min.js' %}"></script>
+<script src="{% static 'admin-panel/js/plugins/bootstrap.min.js' %}"></script>
+<script src="{% static 'admin-panel/js/ripple.js' %}"></script>
+<script src="{% static 'admin-panel/js/pcoded.min.js' %}"></script>
+
+<!-- Apex Chart -->
+<script src="{% static 'admin-panel/js/plugins/apexcharts.min.js' %}"></script>
+
+<!-- custom-chart js -->
+{% block footer_reference %}{% endblock %}
+
+<script src="{% static 'admin-panel/js/pages/dashboard-main.js' %}"></script>
+</body>
+</html>

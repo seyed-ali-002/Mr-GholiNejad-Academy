@@ -1,0 +1,105 @@
+{% extends 'admin_layout/header-nav-admin.html' %}
+{% load thumbnail %}
+{% load render_partial %}
+{% load jalali_tags %}
+
+{% block title %}
+    اطلاعات کاربری
+{% endblock %}
+
+{% block bread_crumb_page %}
+    اطلاعات کاربری
+{% endblock %}
+
+{% block content %}
+    <div class="col-sm-12">
+        <div class="card-header">
+            <div class="card-header-left">
+                <div class="btn-group card-option">
+                    <button
+                            type="button"
+                            class="btn dropdown-toggle"
+                            data-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                    >
+                        <i class="feather icon-more-horizontal"></i>
+                    </button>
+                    <ul
+                            class="list-unstyled card-option dropdown-menu dropdown-menu-left text-right"
+                    >
+                        <li class="dropdown-item minimize-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-minus"></i>
+                            بستن
+                          </span>
+                                <span style="display: none">
+                            <i class="feather icon-plus"></i>
+                            باز کردن
+                          </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item reload-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-refresh-cw"></i>
+                            بارگذاری مجدد
+                          </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item close-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-trash"></i>
+                            حذف کردن
+                          </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <h5>اطلاعات کاربری</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 text-center">
+                    <thead>
+                    <tr>
+                        <th>تصویر پروفایل</th>
+                        <th>نام</th>
+                        <th>نام خانوادگی</th>
+                        <th>شماره تماس</th>
+                        <th>تاریخ عضویت</th>
+                        <th>دسترسی</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>
+                            {% thumbnail user.profile '100x100' as user_image %}
+                                <img
+                                        src="{{ user_image.url }}"
+                                        class="img-fluid img-rounded wid-40"
+                                        alt="{{ user }}"
+                                />
+                            {% empty %}
+                                didn't load ...
+                            {% endthumbnail %}
+                        </td>
+                        <td>{{ user.first_name }}</td>
+                        <td>{{ user.last_name }}</td>
+                        <td>{{ user.phone }}</td>
+                        <td>{{ user.date_joined|to_jalali:'14%y/%m/%d' }}</td>
+                        <td>
+                                <span class="badge badge-light-primary p-2">
+                                    {{ user.permission }}
+                                </span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

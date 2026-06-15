@@ -1,0 +1,307 @@
+{% extends 'layout/header-footer.html' %}
+{% load static %}
+{% load thumbnail %}
+{% load jalali_tags %}
+{% load myfilters %}
+
+{% block title %}
+    {{ post.title }}
+{% endblock %}
+
+{% block header_reference %}
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css"/>
+{% endblock %}
+
+{% block bread_crumb_title %}
+    {{ post.title }}
+{% endblock %}
+
+{% block bread_crumb_page %}
+    {{ post.slug }}
+{% endblock %}
+
+{% block content %}
+
+    <main id="main">
+        <!-- End Breadcrumbs Section -->
+        <section class="inner-page mb-5">
+            <!-- ======= Portfolio Details Section ======= -->
+            <section class="portfolio-details">
+                <div class="container">
+                    <div class="portfolio-details-container">
+
+                        <div class="owl-carousel portfolio-details-carousel">
+                            {% for image in post.images.all %}
+                                {% thumbnail image.image '1288x600' as post_image %}
+                                    <img
+                                            src="{{ post_image.url }}"
+                                            class="img-fluid"
+                                            alt="{{ post_image }}"
+                                    />
+                                {% empty %}
+                                    <img
+                                            src="{{ post.image.image.url }}"
+                                            class="img-fluid"
+                                            alt="{{ post.image }}"
+                                    />
+                                {% endthumbnail %}
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="portfolio-info">
+                            <h3>{{ post.title }}</h3>
+                            <ul>
+                                <li><strong>دسته بندی : </strong>{{ post.category }}</li>
+                                {% if post.author %}
+                                    <li><strong>نویسنده : </strong>{{ post.author }}</li>
+                                {% endif %}
+                                <li><strong>تعداد بازدید : </strong>{{ post.views }}</li>
+                                <li><strong>تاریخ انتشار
+                                    : </strong>{{ post.published_at.date|to_jalali:'14%y/%m/%d' }}</li>
+                                <li>
+                                    <a href="#!" onclick="copy_link()">
+                                        <i class="ion-android-share-alt"></i> اشتراک گذاری مقاله
+
+                                    </a>
+
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-description">
+                        <h2>{{ post.title }}</h2>
+                        <p>
+                            {% if post.summary %}
+                                {{ post.summary }}
+                            {% else %}
+                                {{ post.body|truncatewords_html:150 }}
+                            {% endif %}
+
+                        </p>
+                    </div>
+
+                    <div class="custom-card row justify-content-center my-4">
+                        <p>
+                            {{ post.body|linebreaksbr }}
+                        </p>
+                        <!-- plyr.io -->
+                        {% for videos in post.videos.all %}
+                            <div class="w-50">
+                                <video
+                                        id="player"
+                                        playsinline
+                                        controls
+                                        data-poster="/assets/img/about-vision.jpg"
+                                >
+                                    <source
+                                            src="/assets/video/I Wake Up-1.mp4"
+                                            type="video/mp4"
+                                    />
+                                </video>
+                            </div>
+                        {% endfor %}
+
+
+                    </div>
+
+                    <!-- Other Courses -->
+                    <h4 class="text-center py-2 fw-bold">مقالات پیشنهادی</h4>
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 custom-card">
+                        {% for other_posts in posts %}
+                            {% if other_posts != post %}
+                                <a href="{% url 'post-detail' other_posts.slug %}" class="course-link">
+                                    <div class="col">
+                                        <div class="card h-100">
+                                            {% thumbnail other_posts.images.first.image '1920x1280' crop=center as others_image %}
+                                                <img
+                                                        src="{{ others_image.url }}"
+                                                        class="card-img-top"
+                                                        alt="{{ others_image }}"
+                                                />
+                                            {% endthumbnail %}
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ other_posts.title }}</h5>
+                                                <p class="card-text">
+                                                    {% if other_posts.summary %}
+                                                        {{ other_posts.body|truncatewords:14 }}
+                                                    {% endif %}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            {% endif %}
+
+                        {% endfor %}
+
+
+                    </div>
+
+                    <!-- Comments -->
+
+                    <div class="card custom-card">
+                        <div class="card-body">
+                            <h4 class="mb-4">نظرات ({{ comments.count }})</h4>
+                            <ul class="row g-2" id="commentForm">
+                                <li>دیدگاه های نامرتبط به مطلب تایید نخواهد شد</li>
+                                <li>دیدگاه های فینگلیش تایید نخواهند شد</li>
+                                <li>
+                                    نظراتی که در آنها الفاظ ناپسند و نامناسب به کار رفته باشد
+                                    تایید نخواهد شد
+                                </li>
+                                <li>از درج دیدگاه های تکراری پرهیز نمایید</li>
+                            </ul>
+
+                            <form id="comment_form" method="post">
+                                {% csrf_token %}
+                                {% for field in comment_form %}
+                                    {% if field.errors %}
+                                        <p class="alert alert-danger">
+                                            {{ field.errors }}
+                                        </p>
+                                    {% endif %}
+                                    {% if field.name == "post" or field.name == "parent" %}
+                                        {{ field.as_hidden }}
+                                    {% else %}
+                                        <div class="mb-3">
+                                            {% if field.html_name == "check_box" %}
+                                                {{ field }}
+                                                <label for="{{ field.id_for_label }}" class="form-label">
+                                                    {{ field.label }}
+                                                </label>
+                                            {% else %}
+                                                <label for="{{ field.id_for_label }}" class="form-label">
+                                                    {{ field.label }}
+                                                </label>
+                                                {{ field }}
+                                            {% endif %}
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                                <input type="hidden" value="{{ post.slug }}" id="post_slug" name="postSlug">
+                                {% if field.errors %}
+                                    <p class="alert alert-danger">لطفا خطاهای بالا را اصلاح کنید</p>
+                                {% endif %}
+                                <button onclick="sendPostComment({{ post.id }})" id="submit_form"
+                                        class="btn btn-primary mb-4">
+                                    ارسال نظر
+                                </button>
+                            </form>
+
+                            <div class="card mb-3 custom-card">
+                                {% if comments %}
+                                    {% for comment in comments %}
+
+                                        {% if comment.parent is None %}
+                                            <div class="row">
+
+                                                <div class="col-md-2 d-md-block d-none">
+                                                    {% thumbnail comment.user.profile '1080x1080' crop=center as profile_image %}
+                                                        <img
+                                                                src="{{ profile_image.url }}"
+                                                                class="img-fluid img-rounded img-profile"
+                                                                alt="{{ profile_image }}"
+                                                        />
+                                                    {% empty %}
+                                                        <img
+                                                                src="{% static 'template/img/default-user-image.png' %}"
+                                                                class="img-fluid img-rounded img-profile"
+                                                                alt="user-default-profile"
+                                                        />
+                                                    {% endthumbnail %}
+                                                </div>
+
+                                                <div class="col-md-10">
+                                                    <div class="card-body">
+                                                        {% if comment.user %}
+                                                            <h5 class="card-title">{{ comment.user.get_full_name }}</h5>
+                                                        {% else %}
+                                                            <h5 class="card-title">{{ comment.name }}</h5>
+                                                        {% endif %}
+
+                                                        <p class="card-text">
+                                                            {{ comment.comment }}
+                                                        </p>
+                                                        <p class="card-text">
+                                                            <a onclick="fillParentId({{ comment.id }})"
+                                                               class="btn btn-warning">
+                                                                پاسخ
+                                                                <i class="ion-arrow-left-c"></i>
+                                                            </a>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+
+
+                                        {% for reply in comment.replies.all %}
+                                            {% if reply.approved %}
+                                                <div class="row justify-content-end my-3">
+                                                    <div class="col-md-2 d-md-block d-none">
+                                                        {% thumbnail reply.user.profile '1080x1080' crop=center as profile_image %}
+                                                            <img
+                                                                    src="{{ profile_image.url }}"
+                                                                    class="img-fluid img-rounded img-profile"
+                                                                    alt="{{ profile_image }}"
+                                                            />
+                                                        {% empty %}
+                                                            <img
+                                                                    src="{% static 'template/img/default-user-image.png' %}"
+                                                                    class="img-fluid img-rounded img-profile"
+                                                                    alt="user-default-profile"
+                                                            />
+                                                        {% endthumbnail %}
+                                                    </div>
+                                                    <div class="col-md-8 comment-margin">
+
+                                                        <div class="card-body">
+                                                            {% if reply.user %}
+                                                                <h5 class="card-title">{{ reply.user.get_full_name }}</h5>
+                                                            {% else %}
+                                                                <h5 class="card-title">{{ reply.name }}</h5>
+                                                            {% endif %}
+                                                            <p class="card-text">
+                                                    <span class="p-2 text-warning">
+                                                      در پاسخ به :
+                                                        {% if comment.user %}
+                                                            {{ comment.user.get_full_name }}
+                                                        {% else %}
+                                                            {{ comment.name }}
+                                                        {% endif %}
+                                                </span>
+                                                            </p>
+                                                            <p class="card-text">
+                                                                {{ reply.comment }}
+                                                            </p>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+
+
+                                        {% endfor %}
+
+                                    {% endfor %}
+                                {% else %}
+                                    <h6 class="alert alert-primary">
+                                        نظری وجود ندارد ! اولین نفر باشید :)
+                                    </h6>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- End Portfolio Details Section -->
+        </section>
+    </main>
+{% endblock %}
+
+{% block footer_reference %}
+    <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+{% endblock %}

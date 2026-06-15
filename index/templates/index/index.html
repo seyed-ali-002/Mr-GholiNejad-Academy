@@ -1,0 +1,733 @@
+{% extends 'layout/header-footer.html' %}
+{% load static %}
+{% load thumbnail %}
+
+{% block title %}
+    محمد قلی نژاد | کسب درآمد سریع
+{% endblock %}
+{% block content %}
+    <!-- ======= Intro Section ======= -->
+    <section id="intro">
+        <div class="intro-container">
+            <div
+                    id="introCarousel"
+                    class="carousel slide carousel-fade"
+                    data-bs-ride="carousel"
+                    data-bs-interval="5000"
+            >
+                <ol class="carousel-indicators"></ol>
+
+                <div class="carousel-inner" role="listbox" dir="ltr">
+                    {% for slide in slider %}
+                        <div
+                                class="carousel-item {% if slider.first == slide %}active{% endif %}"
+                                style="--image:url({{ slide.image.image.url }})"
+                        >
+                            <div class="carousel-container">
+                                <div class="container" dir="rtl">
+                                    <h2 class="animate__animated animate__fadeInDown">
+                                        {{ slide.title }}
+                                    </h2>
+                                    <p class="animate__animated animate__fadeInUp">
+                                        {{ slide.text|linebreaksbr }}
+                                    </p>
+                                    <a
+                                            href="{{ slide.button_link }}"
+                                            class="btn-get-started scrollto animate__animated animate__fadeInUp"
+                                    >{{ slide.button_title }}</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+
+
+                </div>
+                {% if slider.count > 2 %}
+                    <a
+                            class="carousel-control-prev"
+                            href="#introCarousel"
+                            role="button"
+                            data-bs-slide="prev"
+                    >
+            <span
+                    class="carousel-control-prev-icon ion-chevron-left"
+                    aria-hidden="true"
+            ></span>
+                        <span class="sr-only">قبلی</span>
+                    </a>
+
+                    <a
+                            class="carousel-control-next"
+                            href="#introCarousel"
+                            role="button"
+                            data-bs-slide="next"
+                    >
+            <span
+                    class="carousel-control-next-icon ion-chevron-right"
+                    aria-hidden="true"
+            ></span>
+                        <span class="sr-only">بعدی</span>
+                    </a>
+                {% endif %}
+
+
+            </div>
+        </div>
+    </section>
+    <!-- End Intro Section -->
+
+    <main id="main">
+        <!-- ======= Featured Services Section Section ======= -->
+        <section id="featured-services">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 box">
+                        <i class="ion-ios-bookmarks-outline"></i>
+                        <h3 class="title h5"><a href="{% url 'courses' %}">دوره های متنوع و کاربردی</a></h3>
+                        <p class="description">
+                            در زمینه های مختلف با کمترین هزینه آموزش ببین و رشد کن
+                        </p>
+                    </div>
+                    <div class="col-lg-4 box box-bg">
+                        <i class="ion-ios-stopwatch-outline"></i>
+                        <h3 class="title h5"><a href="{% url 'posts' %}">صرفه جویی در زمان</a></h3>
+                        <p class="description">
+                            در ویدیو های آموزشی به اصل مطلب پرداخته شده و به همین علت میتونید خیلی در زمانتون صرفه جویی
+                            کنید
+                        </p>
+                    </div>
+                    <div class="col-lg-4 box">
+                        <i class="ion-ios-heart-outline"></i>
+                        <h3 class="title h5"><a href="{% url 'testimonials' %}">نظرات دانشجویان</a></h3>
+                        <p class="description">
+                            هدف اصلی ما رضایت تک تک شما دانشجویان و همراهان عزیز است
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Featured Services Section -->
+
+        <!-- ======= About Us Section ======= -->
+        <section id="about">
+            <div class="container" data-aos="fade-up">
+                <header class="section-header">
+                    <h3>درباره ما</h3>
+                    <p>{{ about_us.text|linebreaksbr }}</p>
+                </header>
+
+
+                {#                <div class="row about-cols">#}
+                {#                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">#}
+                {#                        <div class="about-col">#}
+                {#                            <div class="img">#}
+                {#                                <img#}
+                {#                                        src="{% static 'template/img/about-mission.jpg' %}"#}
+                {#                                        alt=""#}
+                {#                                        class="img-fluid"#}
+                {#                                />#}
+                {#                                <div class="icon">#}
+                {#                                    <i class="ion-ios-speedometer-outline"></i>#}
+                {#                                </div>#}
+                {#                            </div>#}
+                {#                            <h2 class="title"><a href="#">ماموریت ما</a></h2>#}
+                {#                            <p>#}
+                {#                                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و#}
+                {#                                با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و#}
+                {#                                مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی#}
+                {#                                تکنولوژی مورد نیاز، و#}
+                {#                            </p>#}
+                {#                        </div>#}
+                {#                    </div>#}
+                {##}
+                {#                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">#}
+                {#                        <div class="about-col">#}
+                {#                            <div class="img">#}
+                {#                                <img#}
+                {#                                        src="{% static 'template/img/about-plan.jpg' %}"#}
+                {#                                        alt=""#}
+                {#                                        class="img-fluid"#}
+                {#                                />#}
+                {#                                <div class="icon"><i class="ion-ios-list-outline"></i></div>#}
+                {#                            </div>#}
+                {#                            <h2 class="title"><a href="#">نقشه ما</a></h2>#}
+                {#                            <p>#}
+                {#                                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و#}
+                {#                                با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و#}
+                {#                                مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی#}
+                {#                                تکنولوژی مورد نیاز، و#}
+                {#                            </p>#}
+                {#                        </div>#}
+                {#                    </div>#}
+                {##}
+                {#                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">#}
+                {#                        <div class="about-col">#}
+                {#                            <div class="img">#}
+                {#                                <img#}
+                {#                                        src="{% static 'template/img/about-vision.jpg' %}"#}
+                {#                                        alt=""#}
+                {#                                        class="img-fluid"#}
+                {#                                />#}
+                {#                                <div class="icon"><i class="ion-ios-eye-outline"></i></div>#}
+                {#                            </div>#}
+                {#                            <h2 class="title"><a href="#">دیدگاه ما</a></h2>#}
+                {#                            <p>#}
+                {#                                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و#}
+                {#                                با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و#}
+                {#                                مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی#}
+                {#                                تکنولوژی مورد نیاز، و#}
+                {#                            </p>#}
+                {#                        </div>#}
+                {#                    </div>#}
+                {#                </div>#}
+
+
+            </div>
+        </section>
+        <!-- End About Us Section -->
+        <!-- ======= Portfolio Section ======= -->
+        <section id="portfolio" class="section-bg">
+            <div class="container" data-aos="fade-up">
+                <header class="section-header">
+                    <h3 class="section-title">آخرین دوره ها</h3>
+                </header>
+                <div class="row" data-aos="fade-up" data-aos-delay="100">
+                    <div class="col-lg-12">
+                        <ul id="portfolio-flters">
+                            <li data-filter="*" class="filter-active">همه</li>
+                            {% for category in categories %}
+                                <li data-filter=".filter-{{ category.url }}">{{ category }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <div
+                        class="row portfolio-container"
+                        data-aos="fade-up"
+                        data-aos-delay="200"
+                >
+                    {% for course in courses %}
+                        <div class="col-lg-4 col-md-6 portfolio-item filter-{{ course.category.url }}">
+                            <div class="portfolio-wrap">
+                                <figure>
+                                    {% thumbnail course.images.first.image '800x600' crop=center as course_image %}
+                                        <img
+                                                src="{{ course_image.url }}"
+                                                class="img-portfolio"
+                                                alt="{{ course.images.first }}"
+                                        />
+                                    {% empty %}
+                                        <img
+                                                src="{{ course.images.first.image.url }}"
+                                                class="img-portfolio"
+                                                alt="{{ course.images.first }}"
+                                        />
+                                    {% endthumbnail %}
+
+                                </figure>
+                                <div class="portfolio-info">
+                                    <h4><a href="{% url 'course-detail' course.slug %}">{{ course.title }}</a></h4>
+                                    <p class="category">{{ course.category }}</p>
+                                    <p>{{ course.description|truncatechars:135 }}</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="row" data-aos="fade-up" data-aos-delay="100">
+                    <div class="col-lg-12 text-center">
+                        <a href="{% url 'courses' %}">دیدن همه دوره ها</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Portfolio Section -->
+
+        <!-- ======= Services Section ======= -->
+        <section id="services">
+            <div class="container" data-aos="fade-up">
+                <header class="section-header wow fadeInUp">
+                    <h3>حوزه های فعالیت</h3>
+                    <p>
+                        تیم ما در حوزه های تولید محتوا، تبلیغات و آموزش فروش در شبکه های اجتماعی زیر فعالیت دارد
+                    </p>
+                </header>
+
+                <div class="row">
+                    <div
+                            class="col-lg-4 col-md-6 box position-relative"
+                            data-aos="fade-up"
+                            data-aos-delay="100"
+                    >
+                        <div class="icon">
+                            <svg fill="#18d26e" xmlns="http://www.w3.org/2000/svg">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <path d="M5.968 23.942a6.624 6.624 0 0 1-2.332-.83c-1.62-.929-2.829-2.593-3.217-4.426-.151-.717-.17-1.623-.15-7.207C.288 5.47.274 5.78.56 4.79c.142-.493.537-1.34.823-1.767C2.438 1.453 3.99.445 5.913.08c.384-.073.94-.08 6.056-.08 6.251 0 6.045-.009 7.066.314a6.807 6.807 0 0 1 4.314 4.184c.33.937.346 1.087.369 3.555l.02 2.23-.391.268c-.558.381-1.29 1.06-2.316 2.15-1.182 1.256-2.376 2.42-2.982 2.907-1.309 1.051-2.508 1.651-3.726 1.864-.634.11-1.682.067-2.302-.095-.553-.144-.517-.168-.726.464a6.355 6.355 0 0 0-.318 1.546l-.031.407-.146-.03c-1.215-.241-2.419-1.285-2.884-2.5a3.583 3.583 0 0 1-.26-1.219l-.016-.34-.309-.284c-.644-.59-1.063-1.312-1.195-2.061-.212-1.193.34-2.542 1.538-3.756 1.264-1.283 3.127-2.29 4.953-2.68.658-.14 1.818-.177 2.403-.075 1.138.198 2.067.773 2.645 1.639.182.271.195.31.177.555a.812.812 0 0 1-.183.493c-.465.651-1.848 1.348-3.336 1.68-2.625.585-4.294-.142-4.033-1.759.026-.163.04-.304.031-.313-.032-.032-.293.104-.575.3-.479.334-.903.984-1.05 1.607-.036.156-.05.406-.034.65.02.331.053.454.192.736.092.186.275.45.408.589l.24.251-.096.122a4.845 4.845 0 0 0-.677 1.217 3.635 3.635 0 0 0-.105 1.815c.103.461.421 1.095.739 1.468.242.285.797.764.886.764.024 0 .044-.048.044-.106.001-.23.184-.973.326-1.327.423-1.058 1.351-1.96 2.82-2.74.245-.13.952-.47 1.572-.757 1.36-.63 2.103-1.015 2.511-1.305 1.176-.833 1.903-2.065 2.14-3.625.086-.57.086-1.634 0-2.207-.368-2.438-2.195-4.096-4.818-4.37-2.925-.307-6.648 1.953-8.942 5.427-1.116 1.69-1.87 3.565-2.187 5.443-.123.728-.169 2.08-.093 2.75.193 1.704.822 3.078 1.903 4.156a6.531 6.531 0 0 0 1.87 1.313c2.368 1.13 4.99 1.155 7.295.071.996-.469 1.974-1.196 3.023-2.25 1.02-1.025 1.71-1.88 3.592-4.458 1.04-1.423 1.864-2.368 2.272-2.605l.15-.086-.019 3.091c-.018 2.993-.022 3.107-.123 3.561-.6 2.678-2.54 4.636-5.195 5.242l-.468.107-5.775.01c-4.734.008-5.85-.002-6.19-.056z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <h4 class="title"><a href="">ایتا</a></h4>
+                        <p class="description">
+                            پیام‌رسان ایتا با هدف برآوردن کلیه نیازهای کاربران ایرانی در یک برنامه پیام‌رسان طراحی شده
+                            است.
+                            در ایتا شما می‌توانید به سهولت با دوستان خود گفتگو کنید، فایل‌های خود را به اشتراک بگذارید،
+                            گروه و کانال بسازید و از قابلیت‌های پیشرفته ایتا برای مدیریت و شخصی‌سازی نرم‌افزار خود
+                            استفاده کنید
+                        </p>
+                    </div>
+                    <div
+                            class="col-lg-4 col-md-6 box"
+                            data-aos="fade-up"
+                            data-aos-delay="200"
+                    >
+                        <div class="icon">
+                            <svg fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#18d26e">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <path d="M20.5 7.27783L12 12.0001M12 12.0001L3.49997 7.27783M12 12.0001L12 21.5001M21 16.0586V7.94153C21 7.59889 21 7.42757 20.9495 7.27477C20.9049 7.13959 20.8318 7.01551 20.7354 6.91082C20.6263 6.79248 20.4766 6.70928 20.177 6.54288L12.777 2.43177C12.4934 2.27421 12.3516 2.19543 12.2015 2.16454C12.0685 2.13721 11.9315 2.13721 11.7986 2.16454C11.6484 2.19543 11.5066 2.27421 11.223 2.43177L3.82297 6.54288C3.52345 6.70928 3.37369 6.79248 3.26463 6.91082C3.16816 7.01551 3.09515 7.13959 3.05048 7.27477C3 7.42757 3 7.59889 3 7.94153V16.0586C3 16.4013 3 16.5726 3.05048 16.7254C3.09515 16.8606 3.16816 16.9847 3.26463 17.0893C3.37369 17.2077 3.52345 17.2909 3.82297 17.4573L11.223 21.5684C11.5066 21.726 11.6484 21.8047 11.7986 21.8356C11.9315 21.863 12.0685 21.863 12.2015 21.8356C12.3516 21.8047 12.4934 21.726 12.777 21.5684L20.177 17.4573C20.4766 17.2909 20.6263 17.2077 20.7354 17.0893C20.8318 16.9847 20.9049 16.8606 20.9495 16.7254C21 16.5726 21 16.4013 21 16.0586Z"
+                                          stroke="#18d26e" stroke-width="2" stroke-linecap="round"
+                                          stroke-linejoin="round"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <h4 class="title"><a href="">روبیکا</a></h4>
+                        <p class="description">
+                            سوپر اپلیکیشن روبیکا ارائه سرویس‌های به روز و خلاقانه دیجیتال را ماموریت خود می‌داند و
+                            همواره در تلاش است، فرصت‌های زندگی دیجیتال را به راحت‌ترین شیوه ممکن در اختیار کاربران خود
+                            قرار دهد. در حال حاضر، سوپر اپلیکیشن روبیکا بیش از 37 میلیون کاربر دارد.
+                        </p>
+                    </div>
+                    <div
+                            class="col-lg-4 col-md-6 box"
+                            data-aos="fade-up"
+                            data-aos-delay="300"
+                    >
+                        <div class="icon">
+                            <svg fill="#18d26e" role="img" xmlns="http://www.w3.org/2000/svg">
+                                <g
+                                        id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier"
+                                   stroke-linecap="round"
+                                   stroke-linejoin="round"></g>
+                                <g
+                                        id="SVGRepo_iconCarrier">
+                                    <path
+                                            d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913a5.885 5.885 0 0 0 1.384 2.126A5.868 5.868 0 0 0 4.14 23.37c.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558a5.898 5.898 0 0 0 2.126-1.384 5.86 5.86 0 0 0 1.384-2.126c.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913a5.89 5.89 0 0 0-1.384-2.126A5.847 5.847 0 0 0 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227a3.81 3.81 0 0 1-.899 1.382 3.744 3.744 0 0 1-1.38.896c-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421a3.716 3.716 0 0 1-1.379-.899 3.644 3.644 0 0 1-.9-1.38c-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 1 0 0-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <h4 class="title"><a href="">اینستاگرام</a></h4>
+                        <p class="description">
+                            رسانه اجتماعی هم‌رسانی عکس و ویدئو است که کوین سیستروم و مایک کرایگر آن را بنیان نهادند. این
+                            نرم‌افزار این امکان
+                            را به کاربران خود می‌دهد که عکس‌ها و ویدئوهای خود را در دیگر رسانه‌های اجتماعی مانند
+                            فیس‌بوک، توییتر، تامبلر و فلیکر هم‌رسانی کنند.
+                        </p>
+                    </div>
+                    <div
+                            class="col-lg-4 col-md-6 box"
+                            data-aos="fade-up"
+                            data-aos-delay="200"
+                    >
+                        <div class="icon">
+                            <svg fill="#18d26e" xmlns="http://www.w3.org/2000/svg">
+                                <g
+                                        id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier"
+                                   stroke-linecap="round"
+                                   stroke-linejoin="round"></g>
+                                <g
+                                        id="SVGRepo_iconCarrier">
+                                    <path
+                                            d="M11.425 23.987a12.218 12.218 0 0 1-2.95-.514 6.578 6.578 0 0 0-.336-.116C4.936 22.303 2.22 19.763.913 16.599a11.92 11.92 0 0 1-.9-4.063C.005 12.377.001 10.246 0 6.74 0 .71-.005 1.137.07.903.23.394.673.05 1.224.005c.421-.034.7.088 1.603.699.562.38 1.119.78 1.796 1.289.315.237.353.261.376.247l.35-.23c.58-.381 1.11-.677 1.7-.945A11.913 11.913 0 0 1 9.766.21a11.19 11.19 0 0 1 2.041-.2c1.14-.016 2.077.091 3.152.36 3.55.888 6.538 3.411 8.028 6.78.492 1.113.845 2.43.945 3.522.033.366.039.43.053.611.008.105.015.406.015.669 0 .783-.065 1.57-.169 2.064a5.474 5.474 0 0 0-.046.26c-.056.378-.214.987-.399 1.535-.205.613-.367.999-.684 1.633a11.95 11.95 0 0 1-2.623 3.436c-.44.396-.829.705-1.26 1.003-.647.445-1.307.812-2.039 1.134-.6.265-1.44.539-2.101.686a11.165 11.165 0 0 1-1.178.202 12.28 12.28 0 0 1-2.076.082zm-.61-5.92c.294-.06.678-.209.864-.337.144-.099.428-.376 2.064-2.013a161.8 161.8 0 0 1 1.764-1.753c.017 0 1.687-1.67 1.687-1.689 0-.02 1.64-1.648 1.661-1.648.01 0 .063-.047.118-.106.467-.495.682-.957.716-1.547.026-.433-.06-.909-.217-1.196a2.552 2.552 0 0 0-.983-1.024c-.281-.163-.512-.233-.888-.27-.306-.031-.688 0-.948.075-.243.07-.603.274-.853.481-.042.035-1.279 1.265-2.748 2.733l-2.671 2.67-1.093-1.09c-.6-.6-1.12-1.114-1.155-1.142a2.419 2.419 0 0 0-1.338-.51c-.404-.013-.91.09-1.224.25a2.89 2.89 0 0 0-.659.526c-.108.12-.287.357-.29.385-.003.03-.009.044-.065.16a2.312 2.312 0 0 0-.224.91c-.011.229-.01.265.019.491.045.353.24.781.51 1.115.05.063.97.992 2.044 2.064 1.507 1.505 1.98 1.97 2.074 2.039.327.24.683.388 1.101.456.182.03.5.016.734-.03z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <h4 class="title"><a href="">بله</a></h4>
+                        <p class="description">
+                            پیام‌رسان بانکی بله، شبکۀ اجتماعی‌مالی بانک ملّی ایران است که هم‌زمان امکان گفتگو و پرداخت
+                            را برای شما فراهم می‌کند. با بله می‌توانید به‌راحتی تماس صوتی و تصویری بگیرید و لحظه‌های خود
+                            را با دوستانتان به اشتراک بگذارید.
+                        </p>
+                    </div>
+{#                    <div#}
+                    {#                            class="col-lg-4 col-md-6 box"#}
+                    {#                            data-aos="fade-up"#}
+                    {#                            data-aos-delay="300"#}
+                    {#                    >#}
+                    {#                        <div class="icon">#}
+                    {#                            <svg fill="#18d26e" xmlns="http://www.w3.org/2000/svg">#}
+                    {#                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>#}
+                    {#                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>#}
+                    {#                                <g id="SVGRepo_iconCarrier">#}
+                    {#                                    <path d="m19.099 23.95-.524-.282a791.437 791.437 0 0 1-1.992-1.079l-.12-.063-.083.035c-.222.093-.754.272-1.118.378a11.717 11.717 0 0 1-3.404.459 11.492 11.492 0 0 1-3.212-.485 11.786 11.786 0 0 1-5.284-3.299A11.578 11.578 0 0 1 1.4 16.701 10.57 10.57 0 0 1 .751 15c-.31-1.06-.45-2.005-.467-3.14-.012-.785.031-1.377.154-2.107a11.68 11.68 0 0 1 3.005-6.056 11.812 11.812 0 0 1 3.777-2.69 11.694 11.694 0 0 1 3.665-.96c.123-.013.26-.028.304-.034.046-.007.377-.012.816-.012h.737l.382.045c.72.086.948.122 1.414.224.938.207 1.803.512 2.67.94.499.247.74.386 1.215.697a11.412 11.412 0 0 1 2.16 1.818c.435.466.721.822 1.08 1.345a11.628 11.628 0 0 1 1.992 5.345c.101.91.08 2.055-.056 2.998-.136.94-.441 2.02-.819 2.898a11.855 11.855 0 0 1-2.016 3.161 13.9 13.9 0 0 1-1.176 1.158l-.05.042-.002 1.414c0 .778-.006 1.488-.011 1.578l-.01.163-.05.087-.051.087H19.3c-.111 0-.113-.001-.202-.05zM12.2 19.366a6.88 6.88 0 0 0 3.573-1.429c.39-.307.797-.72 1.09-1.107.291-.387.467-.709.647-1.185.376-.994.43-2.024.17-3.205a5.5 5.5 0 0 0-.347-1.058 10.294 10.294 0 0 0-.522-1.038c-.01-.014-.015-.029-.011-.032.017-.017-.307-.477-.763-1.085-.628-.837-.883-1.212-1.092-1.608-.19-.36-.298-.64-.348-.9a2.445 2.445 0 0 1-.018-.56 2.27 2.27 0 0 1 .826-1.482l.043-.033-.023-.023c-.031-.03-.106-.039-.384-.04a4.494 4.494 0 0 0-2.053.483c-.389.191-.7.396-1.035.682-.153.13-.473.447-.473.468a.718.718 0 0 1-.085.122 5.035 5.035 0 0 0-.983 2.132c-.051.27-.066.47-.067.894 0 .76.047.997.448 2.288.23.74.316 1.092.374 1.527a5.19 5.19 0 0 1-.005 1.007 3.349 3.349 0 0 1-.944 1.868 3.293 3.293 0 0 1-2.035.972 3.768 3.768 0 0 1-1.198-.082 2.278 2.278 0 0 1-.495-.173c-.15-.067-.392-.155-.4-.146-.007.006.123.202.2.304.188.25.468.533.841.852.285.244.3.256.467.373a6.994 6.994 0 0 0 3.674 1.24c.212.01.71-.005.928-.026z"></path>#}
+                    {#                                </g>#}
+                    {#                            </svg>#}
+                    {#                        </div>#}
+                    {#                        <h4 class="title"><a href="">سروش +</a></h4>#}
+                    {#                        <p class="description">#}
+                    {#                            پیام‌رسان ایرانی سروش‌پلاس با بیش از ۳۲ میلیون کاربر! با امکان برقراری تماس صوتی و تصویری،‌#}
+                    {#                            تماس‌پلاس، پخش زنده رادیو و تلویزیون، سرویس فیلم و موسیقی با هزاران ساعت محتوای جذاب و#}
+                    {#                            رایگان، برگزاری ارتباط زنده [Live] در کانال، ویترین و پست‌چین محتوا،‌ پرداخت درون‌کانالی،#}
+                    {#                            بات‌های کاربردی و ...#}
+                    {#                        </p>#}
+                    {#                    </div>#}
+                    <div
+                            class="col-lg-4 col-md-6 box"
+                            data-aos="fade-up"
+                            data-aos-delay="300"
+                    >
+                        <div class="icon">
+                            <svg fill="#18d26e" role="img" xmlns="http://www.w3.org/2000/svg">
+                                <g
+                                        id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier"
+                                   stroke-linecap="round"
+                                   stroke-linejoin="round"></g>
+                                <g
+                                        id="SVGRepo_iconCarrier">
+                                    <path
+                                            d="M12.001 1.594c-9.27-.003-13.913 11.203-7.36 17.758a10.403 10.403 0 0 0 17.76-7.355c0-5.744-4.655-10.401-10.4-10.403zM6.11 6.783c.501-2.598 3.893-3.294 5.376-1.103 1.483 2.19-.422 5.082-3.02 4.582A2.97 2.97 0 0 1 6.11 6.783zm4.322 8.988c-.504 2.597-3.897 3.288-5.377 1.096-1.48-2.192.427-5.08 3.025-4.579a2.97 2.97 0 0 1 2.352 3.483zm1.26-2.405c-1.152-.223-1.462-1.727-.491-2.387.97-.66 2.256.18 2.04 1.334a1.32 1.32 0 0 1-1.548 1.053zm6.198 3.838c-.501 2.598-3.893 3.293-5.376 1.103-1.484-2.191.421-5.082 3.02-4.583a2.97 2.97 0 0 1 2.356 3.48zm-1.967-5.502c-2.598-.501-3.293-3.896-1.102-5.38 2.19-1.483 5.081.422 4.582 3.02a2.97 2.97 0 0 1-3.48 2.36zM13.59 23.264l2.264.61a3.715 3.715 0 0 0 4.543-2.636l.64-2.402a11.383 11.383 0 0 1-7.448 4.428zm7.643-19.665L18.87 2.97a11.376 11.376 0 0 1 4.354 7.62l.65-2.459A3.715 3.715 0 0 0 21.231 3.6zM.672 13.809l-.541 2.04a3.715 3.715 0 0 0 2.636 4.543l2.107.562a11.38 11.38 0 0 1-4.203-7.145zM10.357.702 8.15.126a3.715 3.715 0 0 0-4.547 2.637l-.551 2.082A11.376 11.376 0 0 1 10.358.702z"></path>
+                                </g>
+                            </svg>
+                        </div>
+                        <h4 class="title"><a href="">آپارات</a></h4>
+                        <p class="description">
+                            آپارات همیشه تلاش کرده‌است تا تمام نیازمندی‌های کاربران یک پلتفرم ویدیویی آنلاین را فراهم
+                            آورد و امروز که خدمات اصلی مورد نیاز را ایجاد کرده‌، بدنبال بهبود تجربه‌کاربری این
+                            سرویس ها است.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Services Section -->
+
+        <!-- ======= Portfolio Section ======= -->
+        <section id="portfolio" class="section-bg">
+            <div class="container" data-aos="fade-up">
+                <header class="section-header">
+                    <h3 class="section-title">آخرین مقالات</h3>
+                </header>
+                <div class="row" data-aos="fade-up" data-aos-delay="100">
+                    <div class="col-lg-12">
+                        <ul id="portfolio-flters">
+                            <li data-filter="*" class="filter-active">همه</li>
+                            {% for category in categories %}
+                                <li data-filter=".filter-{{ category.url }}">{{ category }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <div
+                        class="row portfolio-container"
+                        data-aos="fade-up"
+                        data-aos-delay="200"
+                >
+                    {% for post in posts %}
+                        <div class="col-lg-4 col-md-6 portfolio-item filter-{{ post.category.url }}">
+                            <div class="portfolio-wrap">
+                                <figure>
+                                    {% thumbnail post.images.first.image '800x600' crop=center as post_image %}
+                                        <img
+                                                src="{{ post_image.url }}"
+                                                class="img-portfolio"
+                                                alt="{{ post.images.first }}"
+                                        />
+                                    {% empty %}
+                                        <img
+                                                src="{{ post.images.first.image.url }}"
+                                                class="img-portfolio"
+                                                alt="{{ post.images.first }}"
+                                        />
+                                    {% endthumbnail %}
+
+                                </figure>
+                                <div class="portfolio-info">
+                                    <h4><a href="{% url 'post-detail' post.slug %}">{{ post.title }}</a></h4>
+                                    <p class="category">{{ post.category }}</p>
+                                    {% if post.summary %}
+                                        <p>{{ post.summary | truncatechars:135 }}</p>
+                                    {% else %}
+                                        <p>{{ post.body | truncatechars:135 }}</p>
+                                    {% endif %}
+
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="row" data-aos="fade-up" data-aos-delay="100">
+                    <div class="col-lg-12 text-center">
+                        <a href="{% url 'posts' %}">دیدن همه پست ها</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Portfolio Section -->
+
+        <!-- ======= Call To Action Section ======= -->
+        <section id="call-to-action" style="--call-to-action-image:url({{ slider.first.image.image.url }})">
+            <div class="container text-center" data-aos="zoom-in">
+                <h3>{{ slider.first.title }}</h3>
+                <p>{{ slider.first.text }}</p>
+                <a class="cta-btn" href="{{ slider.first.button_link }}">{{ slider.first.button_title }}</a>
+            </div>
+        </section>
+        <!-- End Call To Action Section -->
+
+        <!-- ======= Facts Section ======= -->
+        <section id="facts">
+            <div class="container" data-aos="fade-up">
+                <header class="section-header">
+                    <h3>آمار و ارقام</h3>
+                    <p>آمار و ارقام بسیار مهم که حتما باید بدانید</p>
+                </header>
+
+                <div class="row counters">
+                    <div class="col-lg-3 col-6 text-center">
+                        <span data-toggle="counter-up">{{ courses.count }}</span>
+                        <p>دوره</p>
+                    </div>
+
+                    <div class="col-lg-3 col-6 text-center">
+                        <span data-toggle="counter-up">{{ testimonials.count }}</span>
+                        <p>رضایت دانشجو</p>
+                    </div>
+
+                    <div class="col-lg-3 col-6 text-center">
+                        <span data-toggle="counter-up">{{ facts.support_count }}</span>
+                        <p>پشتیبان آماده پاسخگویی</p>
+                    </div>
+
+                    <div class="col-lg-3 col-6 text-center">
+                        <span data-toggle="counter-up">{{ facts.team_count }}</span>
+                        <p>نفر عضو تیم</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- End Facts Section -->
+
+        <!-- ======= Testimonials Section ======= -->
+        <section id="testimonials" class="section-bg">
+            <div class="container" data-aos="fade-up">
+                <header class="section-header">
+                    <h3>نظرات دانشجویان</h3>
+                </header>
+
+                <div class="owl-carousel testimonials-carousel">
+                    {% for testimonial in testimonials %}
+                        <div class="testimonial-item">
+                            <h3>{{ testimonial.full_name }}</h3>
+
+                            {% if testimonial.rating == 5 %}
+                                <h4>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </h4>
+                            {% elif testimonial.rating == 4 %}
+                                <h4>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </h4>
+                            {% elif testimonial.rating == 3 %}
+                                <h4>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </h4>
+                            {% elif testimonial.rating == 2 %}
+                                <h4>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </h4>
+                            {% elif testimonial.rating == 1 %}
+                                <h4>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star-o"></i>
+                                    <i class="fa fa-star"></i>
+                                </h4>
+                            {% endif %}
+
+                            <a href="{% url 'course-detail' testimonial.course.slug %}">{{ testimonial.course.title }}</a>
+
+
+                            <p>
+                                <img
+                                        src="{% static 'template/img/quote-sign-left.png' %}"
+                                        class="quote-sign-left"
+                                        alt=""
+                                />
+                                {{ testimonial.comment }}
+                                <img
+                                        src="{% static 'template/img/quote-sign-right.png' %}"
+                                        class="quote-sign-right"
+                                        alt=""
+                                />
+                            </p>
+                        </div>
+                    {% endfor %}
+
+
+                </div>
+            </div>
+        </section>
+        <!-- End Testimonials Section -->
+
+        <!-- ======= Team Section ======= -->
+        {% if team %}
+            <section id="team">
+                <div class="container" data-aos="fade-up">
+                    <div class="section-header">
+                        <h3>تیم</h3>
+                        <p>
+                            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با
+                            استفاده از طراحان گرافیک است، چاپگرها و ...
+                        </p>
+                    </div>
+
+                    <div class="row">
+                        {% for team_mate in team %}
+                            <div class="col-lg-3 col-md-6">
+                                <div class="member" data-aos="fade-up" data-aos-delay="100">
+                                    <img src="{{ team_mate.image.url }}" class="img-fluid" alt=""/>
+                                    <div class="member-info">
+                                        <div class="member-info-content">
+                                            <h4>{{ team_mate.name }}</h4>
+                                            <span>{{ team_mate.jobx }}</span>
+                                            <div class="social">
+                                                {% if team_mate.instagram_address %}
+                                                    <a href="{{ team_mate.instagram_address }}"><i
+                                                            class="fa fa-instagram"></i></a>
+                                                {% endif %}
+                                                {% if team_mate.twitter_address %}
+                                                    <a href="{{ team_mate.twitter_address }}"><i
+                                                            class="fa fa-twitter"></i></a>
+                                                {% endif %}
+
+                                                {% if team_mate.eitaa_address %}
+                                                    <a href="{{ team_mate.eitaa_address }}"><i
+                                                            class="fa fa-facebook"></i></a>
+                                                {% endif %}
+
+                                                {% if team_mate.email_address %}
+                                                    <a href="{{ team_mate.email_address }}"><i
+                                                            class="fa fa-envelope"></i></a>
+                                                {% endif %}
+                                                {% if team_mate.github_address %}
+                                                    <a href="{{ team_mate.github_address }}"><i
+                                                            class="fa fa-github"></i></a>
+                                                {% endif %}
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+
+
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
+        <!-- End Team Section -->
+
+        <!-- ======= Contact Section ======= -->
+        <section id="contact" class="{% if team %}section-bg{% endif %}">
+            <div class="container" data-aos="fade-up">
+                <div class="section-header">
+                    <h3>ارتباط با ما</h3>
+                    <p>
+                        مشتاق نظرات ارزشمند شما هستیم :)
+                    </p>
+                </div>
+
+                <div class="row contact-info">
+                    <div class="col-md-4">
+                        <div class="contact-address">
+                            <i class="ion-ios-location-outline"></i>
+                            <h3>نشانی</h3>
+                            <address>{{ site_settings.first.address }}</address>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="contact-phone">
+                            <i class="ion-ios-telephone-outline"></i>
+                            <h3>شماره تلفن پشتیبانی</h3>
+                            <p>
+                                <a href="tel:{{ site_settings.first.admin_phone_number }}"> {{ site_settings.first.admin_phone_number }} </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="contact-email">
+                            <i class="ion-ios-email-outline"></i>
+                            <h3>ایمیل پشتیبانی</h3>
+                            <p><a href="mailto:{{ site_settings.first.email }}">{{ site_settings.first.email }}</a></p>
+                        </div>
+                    </div>
+                </div>
+                <form class="email-form" id="contact_form" method="post">
+                    {% csrf_token %}
+                    {% for field in contact_form %}
+                        {% if field.errors %}
+                            <p class="alert alert-danger">
+                                {{ field.errors }}
+                            </p>
+                        {% endif %}
+                        <div class="mb-3">
+                            {% if field.html_name == "check_box" %}
+                                {{ field }}
+                                <label for="{{ field.id_for_label }}" class="form-label">
+                                    {{ field.label }}
+                                </label>
+                            {% else %}
+                                <label for="{{ field.id_for_label }}" class="form-label">
+                                    {{ field.label }}
+                                </label>
+                                {{ field }}
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <input type="hidden" value="{{ post.slug }}" id="post_slug" name="postSlug">
+                    {% if field.errors %}
+                        <p class="alert alert-danger">لطفا خطاهای بالا را اصلاح کنید</p>
+                    {% endif %}
+                    <div class="text-center">
+                        <button onclick="sendContactUs()" id="submit_form"
+                                class="btn btn-success mb-4">
+                            ارسال پیام
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <!-- End Contact Section -->
+    </main>
+    <!-- End #main -->
+{% endblock %}
+

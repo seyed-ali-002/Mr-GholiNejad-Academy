@@ -1,0 +1,44 @@
+{% extends 'layout/header-footer.html' %}
+
+{% block title %}
+    جزییات پرداخت - موفق 100
+{% endblock %}
+
+{% block bread_crumb_page %}
+    جزییات پرداخت
+{% endblock %}
+
+{% block bread_crumb_title %}
+    پرداخت موفق
+{% endblock %}
+
+{% block content %}
+    <main id="main">
+        <!-- End Breadcrumbs Section -->
+        <section class="inner-page m-5 text-center">
+            <div class="alert alert-success text-center p-4">
+                <h3 class="">
+                    پرداخت موفق
+                    <i class="fa fa-check"></i>
+                </h3>
+                <hr>
+                <h5 class="text-danger">
+                    کد پیگیری :
+                    {% if ref_id %}
+                        {{ ref_id }}
+                    {% else %}
+                        ---
+                    {% endif %}
+                </h5>
+                <p>
+                    <i class="fa fa-bug"></i>
+                    در صورت بروز هر گونه مشکل در پنل کاربری یا دریافت دوره با ارائه
+                    <b>کد پیگیری</b>
+                    با پشتیبانی تماس بگیرید
+                    <i class="fa fa-wifi"></i>
+                </p>
+            </div>
+            <a href="" class="btn btn-success my-2">مشاهده دوره</a>
+        </section>
+    </main>
+{% endblock %}

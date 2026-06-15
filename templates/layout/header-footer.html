@@ -1,0 +1,102 @@
+{% load static %}
+{% load render_partial %}
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <title>
+        {% block title %}
+            محمد قلی نژاد | کسب درآمد سریع
+        {% endblock %}
+    </title>
+
+    {% if  request.path == '/' or request.path == '/index' or request.path == '/home' %}
+        {% render_partial 'index.views.MetaTagsPartialView' %}
+    {% else %}
+        <meta content="{% block description %}محمد قلی نژاد ایتا{% endblock %}" name="description"/>
+        <meta content="{% block keywords %}{% endblock %}" name="keywords"/>
+    {% endif %}
+    <meta name="author" content="Seyed-Ali-Alhosseini"/>
+
+
+    <!-- Favicons -->
+    <link rel="icon" href="{% static 'template/img/mrgholinejad-icon.png' %}" type="image/x-icon"/>
+    <!-- Vendor CSS Files -->
+    <link
+            href="{% static 'template/vendor/bootstrap/css/bootstrap.min.css' %}"
+            rel="stylesheet"
+    />
+    <link href="{% static 'template/vendor/icofont/icofont.min.css' %}" rel="stylesheet"/>
+    <link
+            href="{% static 'template/vendor/font-awesome/css/font-awesome.min.css' %}"
+            rel="stylesheet"
+    />
+    <link href="{% static 'template/vendor/ionicons/css/ionicons.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'template/vendor/animate.css/animate.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'template/vendor/venobox/venobox.css' %}" rel="stylesheet"/>
+    <link
+            href="{% static 'template/vendor/owl.carousel/assets/owl.carousel.min.css' %}"
+            rel="stylesheet"
+    />
+    <link href="{% static 'template/vendor/aos/aos.css' %}" rel="stylesheet"/>
+    <!-- Template Main CSS File -->
+    {% block header_reference %}{% endblock %}
+    <link href="{% static 'template/css/style.css' %}" rel="stylesheet"/>
+</head>
+
+<body dir="rtl">
+<!-- ======= Header ======= -->
+{% render_partial 'index.views.HeaderPartialView' %}
+<!-- End Header -->
+
+{% if not request.path == '/' and not request.path == '/index' and not request.path == '/home' %}
+
+    <!-- ======= Breadcrumbs Section ======= -->
+    <section class="breadcrumbs">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2>
+                    {% block bread_crumb_title %}
+                        صفحه داخلی
+                    {% endblock %}
+                </h2>
+                <ol>
+                    <li><a href="{% url 'home-page' %}">خانه</a></li>
+                    <li>
+                        {% block bread_crumb_page %}
+                            صفحه داخلی
+                        {% endblock %}
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+    <!-- End Breadcrumbs Section -->
+
+{% endif %}
+{% block content %}
+
+{% endblock %}
+
+<!-- ======= Footer ======= -->
+{% render_partial 'index.views.FooterPartialView' %}
+<!-- End Footer -->
+
+<a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+<div id="preloader"></div>
+
+<!-- Vendor JS Files -->
+<script src="{% static 'template/vendor/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'template/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'template/vendor/jquery.easing/jquery.easing.min.js' %}"></script>
+<script src="{% static 'template/vendor/waypoints/jquery.waypoints.min.js' %}"></script>
+<script src="{% static 'template/vendor/counterup/counterup.min.js' %}"></script>
+<script src="{% static 'template/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+<script src="{% static 'template/vendor/venobox/venobox.min.js' %}"></script>
+<script src="{% static 'template/vendor/owl.carousel/owl.carousel.min.js' %}"></script>
+<script src="{% static 'template/vendor/aos/aos.js' %}"></script>
+<!-- Template Main JS File -->
+{% block footer_reference %}{% endblock %}
+<script src="{% static 'template/js/main.js' %}"></script>
+</body>
+</html>

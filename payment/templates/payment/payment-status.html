@@ -1,0 +1,113 @@
+{% extends 'layout/header-footer.html' %}
+
+{% block title %}
+    جزییات پرداخت
+{% endblock %}
+
+{% block bread_crumb_page %}
+    جزییات پرداخت
+{% endblock %}
+
+{% block bread_crumb_title %}
+    {% if current_order.orderdetail_set.first.log == 'canceled' %}
+        پرداخت لغو شده
+    {% elif current_order.orderdetail_set.first.log == 'error' %}
+        خطای پرداخت
+    {% elif current_order.orderdetail_set.first.log == 'success' %}
+        پرداخت موفق
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <main id="main">
+        {% if current_order.orderdetail_set.first.log == 'canceled' %}
+            {# cancel #}
+            <section class="inner-page m-5 text-center">
+                <div class="alert alert-warning text-center p-4">
+                    <h3 class="">
+                        پرداخت لغو شد
+                        <i class="fa fa-exclamation"></i>
+                    </h3>
+                    <hr>
+                    <h5 class="text-danger">
+                        کد پیگیری :
+                        {% if current_order.orderdetail_set.first.trans_token %}
+                            {{ current_order.orderdetail_set.first.trans_token }}
+                        {% else %}
+                            ---
+                        {% endif %}
+                    </h5>
+                    <p>
+                        <i class="fa fa-bug"></i>
+                        پرداخت توسط
+                        <b>کاربر یا سایت پذیرنده</b>
+                        لغو شد،
+                        در صورت کسر مبلغ از حساب شما با پشتیبانی تماس بگیرید
+                        <i class="fa fa-wifi"></i>
+                    </p>
+                </div>
+                <a href="{% url 'user-profile' %}" class="btn btn-warning my-2">
+                    بازگشت به پنل کاربری
+                    <i class="fa fa-arrow-left"></i>
+                </a>
+            </section>
+        {% elif current_order.orderdetail_set.first.log == 'error' %}
+            {# error #}
+            <section class="inner-page m-5 text-center">
+                <div class="alert alert-danger text-center p-4">
+                    <h3 class="">
+                        پرداخت ناموفق
+                        <i class="fa fa-close"></i>
+                    </h3>
+                    <hr>
+                    <h5 class="text-danger">
+                        کد پیگیری :
+                        {% if current_order.orderdetail_set.first.trans_token %}
+                            {{ current_order.orderdetail_set.first.trans_token }}
+                        {% else %}
+                            ---
+                        {% endif %}
+                    </h5>
+                    <p>
+                        <i class="fa fa-bug"></i>
+                        در صورت کسر وجه از حساب شما
+                        <b>طی 72 ساعت</b>
+                        مبلغ مورد نظر بازگشت داده می‌شود
+                        <i class="fa fa-wifi"></i>
+                    </p>
+                </div>
+                <a href="{% url 'user-profile' %}" class="btn btn-warning my-2">
+                    بازگشت به پنل کاربری
+                    <i class="fa fa-arrow-left"></i>
+                </a>
+            </section>
+        {% elif current_order.orderdetail_set.first.log == 'success' %}
+            {# success #}
+            <section class="inner-page m-5 text-center">
+                <div class="alert alert-success text-center p-4">
+                    <h3 class="">
+                        پرداخت موفق
+                        <i class="fa fa-check"></i>
+                    </h3>
+                    <hr>
+                    <h5 class="text-danger">
+                        کد پیگیری :
+                        {% if current_order.orderdetail_set.first.trans_token %}
+                            {{ current_order.orderdetail_set.first.trans_token }}
+                        {% else %}
+                            ---
+                        {% endif %}
+                    </h5>
+                    <p>
+                        <i class="fa fa-bug"></i>
+                        در صورت بروز هر گونه مشکل در پنل کاربری یا دریافت دوره با ارائه
+                        <b>کد پیگیری</b>
+                        با پشتیبانی تماس بگیرید
+                        <i class="fa fa-wifi"></i>
+                    </p>
+                </div>
+                <a href="{% url 'user-profile-courses' %}" class="btn btn-success my-2">مشاهده دوره</a>
+            </section>
+        {% endif %}
+    </main>
+{% endblock %}

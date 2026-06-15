@@ -1,0 +1,101 @@
+{% extends 'admin_layout/header-nav-admin.html' %}
+{% load thumbnail %}
+{% load render_partial %}
+{% load jalali_tags %}
+
+{% block title %}
+    دوره های خریداری شده
+{% endblock %}
+
+{% block bread_crumb_page %}
+    دوره های من
+{% endblock %}
+
+{% block content %}
+    <div class="col-sm-12">
+        <div class="card-header">
+            <div class="card-header-left">
+                <div class="btn-group card-option">
+                    <button
+                            type="button"
+                            class="btn dropdown-toggle"
+                            data-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                    >
+                        <i class="feather icon-more-horizontal"></i>
+                    </button>
+                    <ul
+                            class="list-unstyled card-option dropdown-menu dropdown-menu-left text-right"
+                    >
+                        <li class="dropdown-item minimize-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-minus"></i>
+                            بستن
+                          </span>
+                                <span style="display: none">
+                            <i class="feather icon-plus"></i>
+                            باز کردن
+                          </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item reload-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-refresh-cw"></i>
+                            بارگذاری مجدد
+                          </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item close-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-trash"></i>
+                            حذف کردن
+                          </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <h5>لیست دوره های خریداری شده</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 text-center">
+                    <thead>
+                    <tr>
+                        <th>شماره</th>
+                        <th>نام دوره</th>
+                        <th>مدرس دوره</th>
+                        <th>سطح دوره</th>
+                        <th>مشاهده دوره</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for course in courses %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ course.title }}</td>
+                            <td>
+                                {% if course.teacher %}
+                                    {{ course.teacher }}
+                                {% else %}
+                                    محمد قلی نژاد
+                                {% endif %}
+                            </td>
+                            <td>{{ course.level }}</td>
+                            <td>
+                                <a class="btn btn-primary" href="{% url 'course-detail' course.slug %}">
+                                    رفتن به صفحه دوره
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

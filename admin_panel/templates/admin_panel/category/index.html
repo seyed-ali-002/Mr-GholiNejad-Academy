@@ -1,0 +1,105 @@
+{% extends 'admin_layout/header-nav-admin.html' %}
+
+{% block title %}
+    دسته بندی ها
+{% endblock %}
+
+{% block bread_crumb_page %}
+    دسته بندی ها
+{% endblock %}
+
+{% block content %}
+    <div class="row align-items-center justify-content-between px-3">
+        <h5>
+            دسته بندی های سایت
+        </h5>
+        <a href="{% url 'admin-panel-category-add' %}" class="btn btn-success">دسته بندی جدید</a>
+    </div>
+    <br>
+    <table class="table table-hover text-center table-responsive-sm  table-responsive-md  table-responsive-lg  table-responsive-xl">
+        <thead>
+        <tr>
+            <th>
+                <h5>
+                    آیدی
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    نام دسته بندی
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    لینک
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تعداد پست
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تعداد دوره
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    وضعیت
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تنظیمات
+                </h5>
+            </th>
+        </tr>
+        </thead>
+        <tbody class="bg-white">
+        {% for category in categories %}
+            <tr class="border-bottom">
+                <td>
+                    <a href="{% url 'admin-panel-category-edit' category.id %}" class="h5">
+                        {{ category.id }}
+                    </a>
+                </td>
+                <td>
+                    {{ category.name }}
+                </td>
+                <td>
+                    {{ category.url }}
+                </td>
+                <td>
+                    {{ category.blogposts_set.count }}
+                </td>
+                <td>
+                    {{ category.courses_set.count }}
+                </td>
+                <td>
+                    {% if category.is_active %}
+                        <p class="bg-dark btn text-success">
+                            فعال
+                        </p>
+                    {% else %}
+                        <p class="bg-dark btn text-danger">
+                            غیر فعال
+                        </p>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'admin-panel-category-edit' category.id %}" class="btn-primary btn text-white">ویرایش</a>
+                    <a href="{% url 'admin-panel-category-change-status' category.id %}"
+                       class="btn-warning btn text-white">تغییر
+                        وضعیت</a>
+                    <a href="{% url 'admin-panel-category-delete' category.id %}"
+                       class="btn btn-outline-danger">حذف</a>
+                </td>
+            </tr>
+        {% endfor %}
+
+
+        </tbody>
+    </table>
+{% endblock %}
+

@@ -1,0 +1,130 @@
+{% extends 'admin_layout/header-nav-admin.html' %}
+{% load humanize %}
+{% load jalali_tags %}
+
+{% block title %}
+    پست های سایت
+{% endblock %}
+
+{% block bread_crumb_page %}
+    پست ها
+{% endblock %}
+
+{% block content %}
+    <div class="row align-items-center justify-content-between px-3">
+        <h5>
+            پست های سایت
+        </h5>
+        <a href="{% url 'admin-panel-post-add' %}" class="btn btn-success">انتشار پست جدید</a>
+    </div>
+    <br>
+    <table class="table table-hover text-center table-responsive">
+        <thead>
+        <tr>
+            <th>
+                <h5>
+                    آیدی
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تیتر پست
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    نویسنده
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    خلاصه
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    دسته بندی
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تاریخ انتشار
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تعداد بازدید
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تعداد نظرات
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تعداد ویدیو
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    وضعیت
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تنظیمات
+                </h5>
+            </th>
+        </tr>
+        </thead>
+        <tbody class="bg-white">
+        {% for post in posts %}
+            <tr class="border-bottom">
+                <td>
+                    <a href="{% url 'post-detail' post.slug %}" class="h5">
+                        {{ post.id }}
+                    </a>
+                </td>
+                <td>
+                    {{ post.title }}
+                </td>
+                <td>
+                    {% if post.author %}
+                        {{ post.author }}
+                    {% else %}
+                        ادمین
+                    {% endif %}
+                </td>
+                <td>
+                    {{ post.summary|truncatechars:30 }}
+                </td>
+                <td>
+                    {{ post.category }}
+                </td>
+                <td>
+                    {{ post.published_at.date|to_jalali }}
+                </td>
+                <td>
+                    {{ post.views }}
+                </td>
+                <td>
+                    {{ post.post_comments.count }}
+                </td>
+                <td>
+                    {{ post.videos.count }}
+                </td>
+                <td>
+                    {{ post.published }}
+                </td>
+                <td>
+                    <a href="{% url 'admin-panel-post-edit' post.id %}" class="btn-primary btn">ویرایش</a>
+                    <a href="{% url 'admin-panel-post-delete' post.id %}" class="btn btn-outline-danger">حذف</a>
+                </td>
+            </tr>
+        {% endfor %}
+
+
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,59 @@
+<header id="header" class="fixed-top
+{% if  request.path == '/' or request.path == '/index' or request.path == '/home' %}header-transparent{% endif %} ">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-xl-11 d-flex align-items-center">
+                <h1 class="logo ms-auto"><a href="{% url 'home-page' %}">{{ settings.first.site_name }}</a></h1>
+                <!-- Uncomment below if you prefer to use an image logo -->
+                <!-- <a href="index.html" class="logo me-auto"><img src="img/logo.png" alt="" class="img-fluid"></a>-->
+                <nav class="nav-menu d-none d-lg-block">
+                    <ul>
+                        {% for menu in menus.all %}
+                            {% if menu.parent is None and menu.menus_set.count == 0 %}
+                                <li {% if request.path == menu.url or request.path == menu.get_url %}class="active"{% endif %}>
+                                    {% if menu.name == 'پنل کاربری' %}
+                                        {% if request.user.is_authenticated %}
+                                            <a href="{% url  menu.get_full_url %}">{{ menu }}</a>
+                                        {% else %}
+                                            <a href="{% url  'login' %}">ورود / ثبت نام</a>
+                                        {% endif %}
+                                    {% else %}
+                                        {% if menu.get_url %}
+                                            <a href="{% url  menu.get_full_url %}">{{ menu }}</a>
+                                        {% else %}
+                                            <a href="{% url '404-not-found' %}">{{ menu }}</a>
+                                        {% endif %}
+                                    {% endif %}
+                                </li>
+                            {% endif %}
+                            {% if menu.menus_set.count > 0 %}
+                                <li class="drop-down">
+                                    <a href="{% if menu.url %}{% url menu.get_full_url %}{% else %}#{% endif %}">{{ menu }}</a>
+                                    <ul>
+                                        {% for sub_menu in menu.menus_set.all %}
+                                            <li>
+                                                {% if sub_menu.get_url == '/' %}
+                                                    <a href="{{ sub_menu.get_full_url }}">{{ sub_menu }}</a>
+                                                {% elif sub_menu.get_url %}
+                                                    <a href="{% url sub_menu.get_full_url %}">{{ sub_menu }}</a>
+                                                {% else %}
+                                                    <a href="{% url '404-not-found' %}">{{ sub_menu }}</a>
+                                                {% endif %}
+                                            </li>
+                                        {% endfor %}
+
+
+                                    </ul>
+                                </li>
+                            {% endif %}
+
+                        {% endfor %}
+
+
+                    </ul>
+                </nav>
+                <!-- .nav-menu -->
+            </div>
+        </div>
+    </div>
+</header>

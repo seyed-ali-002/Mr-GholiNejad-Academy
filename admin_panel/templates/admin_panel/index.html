@@ -1,0 +1,835 @@
+{% extends 'admin_layout/header-nav-admin.html' %}
+
+{% block title %}
+    پروفایل کاربری
+{% endblock %}
+
+{% block content %}
+    <div class="col-lg-7 col-md-12">
+        <!-- support-section start -->
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="card support-bar overflow-hidden">
+                    <div class="card-body pb-0">
+                        <h2 class="m-0">50</h2>
+                        <span class="text-c-blue"> بازدید روزانه پست </span>
+                        <p class="mb-3 mt-3">
+                            بازدید هایی که روزانه از پست های سایت صورت می گیرد
+                        </p>
+                    </div>
+                    <div id="support-chart"></div>
+                    <div class="card-footer bg-primary text-white">
+                        <div class="row text-center">
+                            <div class="col">
+                                <h4 class="m-0 text-white">50</h4>
+                                <span> امروز </span>
+                            </div>
+                            <div class="col">
+                                <h4 class="m-0 text-white">37</h4>
+                                <span> دیروز </span>
+                            </div>
+                            <div class="col">
+                                <h4 class="m-0 text-white">42</h4>
+                                <span> پریروز </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="card support-bar overflow-hidden">
+                    <div class="card-body pb-0">
+                        <h2 class="m-0">12</h2>
+                        <span class="text-c-green"> دانشجویان جدید </span>
+                        <p class="mb-3 mt-3">
+                            دانشجویان جدیدی که هر روز در دوره ها ثبت نام می کنند
+                        </p>
+                    </div>
+                    <div id="support-chart1"></div>
+                    <div class="card-footer bg-success text-white">
+                        <div class="row text-center">
+                            <div class="col">
+                                <h4 class="m-0 text-white">12</h4>
+                                <span> امروز </span>
+                            </div>
+                            <div class="col">
+                                <h4 class="m-0 text-white">17</h4>
+                                <span> دیروز </span>
+                            </div>
+                            <div class="col">
+                                <h4 class="m-0 text-white">9</h4>
+                                <span> پریروز </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- support-section end -->
+    </div>
+    <div class="col-lg-5 col-md-12">
+        <!-- page statistics card start -->
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <h4 class="text-c-yellow">250 هزار تومان</h4>
+                                <h6 class="text-muted m-b-0">درآمد سایت</h6>
+                            </div>
+                            <div class="col-4 text-right">
+                                <i class="feather icon-bar-chart f-28"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-c-yellow">
+                        <div class="row align-items-center">
+                            <div class="col-9">
+                                <p class="text-white m-b-0">20 % افزایش</p>
+                            </div>
+                            <div class="col-3 text-right">
+                                <i class="feather icon-trending-up text-white f-16"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <h4 class="text-c-green">117</h4>
+                                <h6 class="text-muted m-b-0">بازدید هفتگی پست ها</h6>
+                            </div>
+                            <div class="col-4 text-right">
+                                <i class="feather icon-eye f-28"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-c-green">
+                        <div class="row align-items-center">
+                            <div class="col-9">
+                                <p class="text-white m-b-0">12 % افزایش</p>
+                            </div>
+                            <div class="col-3 text-right">
+                                <i class="feather icon-trending-up text-white f-16"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <h4 class="text-c-red">90</h4>
+                                <h6 class="text-muted m-b-0">
+                                    دانشجویان جدید این هفته
+                                </h6>
+                            </div>
+                            <div class="col-4 text-right">
+                                <i class="feather icon-user-plus f-28"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-c-red">
+                        <div class="row align-items-center">
+                            <div class="col-9">
+                                <p class="text-white m-b-0">25 % کاهش</p>
+                            </div>
+                            <div class="col-3 text-right">
+                                <i
+                                        class="feather icon-trending-down text-white f-16"
+                                ></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-8">
+                                <h4 class="text-c-blue">7</h4>
+                                <h6 class="text-muted m-b-0">
+                                    تعداد کامنت های این هفته
+                                </h6>
+                            </div>
+                            <div class="col-4 text-right">
+                                <i class="feather icon-mes f-28"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-c-blue">
+                        <div class="row align-items-center">
+                            <div class="col-9">
+                                <p class="text-white m-b-0">45 % کاهش</p>
+                            </div>
+                            <div class="col-3 text-right">
+                                <i
+                                        class="feather icon-trending-down text-white f-16"
+                                ></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- page statistics card end -->
+    </div>
+
+    <!-- project ,team member start -->
+    <div class="col-md-12">
+        <div class="card table-card">
+            <div class="card-header">
+                <div class="card-header-left">
+                    <div class="btn-group card-option">
+                        <button
+                                type="button"
+                                class="btn dropdown-toggle"
+                                data-toggle="dropdown"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                        >
+                            <i class="feather icon-more-horizontal"></i>
+                        </button>
+                        <ul
+                                class="list-unstyled card-option dropdown-menu dropdown-menu-left text-right"
+                        >
+                            <li class="dropdown-item minimize-card">
+                                <a href="#!">
+                          <span>
+                            <i class="feather icon-minus"></i>
+                            بستن
+                          </span>
+                                    <span style="display: none">
+                            <i class="feather icon-plus"></i>
+                            باز کردن
+                          </span>
+                                </a>
+                            </li>
+                            <li class="dropdown-item reload-card">
+                                <a href="#!">
+                          <span>
+                            <i class="feather icon-refresh-cw"></i>
+                            بارگذاری مجدد
+                          </span>
+                                </a>
+                            </li>
+                            <li class="dropdown-item close-card">
+                                <a href="#!">
+                          <span>
+                            <i class="feather icon-trash"></i>
+                            حذف کردن
+                          </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <h5>آخرین مدرسین</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                        <tr>
+                            <th>
+                                <div class="chk-option">
+                                    <label
+                                            class="check-task custom-control custom-checkbox d-flex justify-content-center done-task"
+                                    >
+                                        <input
+                                                type="checkbox"
+                                                class="custom-control-input"
+                                        />
+                                        <span class="custom-control-label"></span>
+                                    </label>
+                                </div>
+                                علامت زدن
+                            </th>
+                            <th>سابقه فعالیت</th>
+                            <th>تاریخ عضویت</th>
+                            <th class="text-right">میزان توانایی</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                <div class="chk-option">
+                                    <label
+                                            class="check-task custom-control custom-checkbox d-flex justify-content-center done-task"
+                                    >
+                                        <input
+                                                type="checkbox"
+                                                class="custom-control-input"
+                                        />
+                                        <span class="custom-control-label"></span>
+                                    </label>
+                                </div>
+                                <div class="d-inline-block align-middle">
+                                    <img
+                                            src="assets/images/user/avatar-4.jpg"
+                                            alt="user image"
+                                            class="img-radius wid-40 align-top m-l-15"
+                                    />
+                                    <div class="d-inline-block">
+                                        <h6>محمد موسوی</h6>
+                                        <p class="text-muted m-b-0">زبان ایتالیایی</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>2 سال سابقه</td>
+                            <td>مهر 1401</td>
+                            <td class="text-right">
+                                <label class="badge badge-light-success">
+                                    بالا
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="chk-option">
+                                    <label
+                                            class="check-task custom-control custom-checkbox d-flex justify-content-center done-task"
+                                    >
+                                        <input
+                                                type="checkbox"
+                                                class="custom-control-input"
+                                        />
+                                        <span class="custom-control-label"></span>
+                                    </label>
+                                </div>
+                                <div class="d-inline-block align-middle">
+                                    <img
+                                            src="assets/images/user/avatar-2.jpg"
+                                            alt="user image"
+                                            class="img-radius wid-40 align-top m-l-15"
+                                    />
+                                    <div class="d-inline-block">
+                                        <h6>مهدی رحمان پور</h6>
+                                        <p class="text-muted m-b-0">زبان آلمانی</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>1 سال سابقه</td>
+                            <td>مرداد 1401</td>
+                            <td class="text-right">
+                                <label class="badge badge-light-primary">
+                                    متوسط
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="chk-option">
+                                    <label
+                                            class="check-task custom-control custom-checkbox d-flex justify-content-center done-task"
+                                    >
+                                        <input
+                                                type="checkbox"
+                                                class="custom-control-input"
+                                        />
+                                        <span class="custom-control-label"></span>
+                                    </label>
+                                </div>
+                                <div class="d-inline-block align-middle">
+                                    <img
+                                            src="assets/images/user/avatar-3.jpg"
+                                            alt="user image"
+                                            class="img-radius wid-40 align-top m-l-15"
+                                    />
+                                    <div class="d-inline-block">
+                                        <h6>ریحانه گودرزی</h6>
+                                        <p class="text-muted m-b-0">زبان انگلیسی</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>بدون سابقه قبلی</td>
+                            <td>آبان 1401</td>
+                            <td class="text-right">
+                                <label class="badge badge-light-danger">
+                                    پایین
+                                </label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="chk-option">
+                                    <label
+                                            class="check-task custom-control custom-checkbox d-flex justify-content-center done-task"
+                                    >
+                                        <input
+                                                type="checkbox"
+                                                class="custom-control-input"
+                                        />
+                                        <span class="custom-control-label"></span>
+                                    </label>
+                                </div>
+                                <div class="d-inline-block align-middle">
+                                    <img
+                                            src="assets/images/user/avatar-5.jpg"
+                                            alt="user image"
+                                            class="img-radius wid-40 align-top m-l-15"
+                                    />
+                                    <div class="d-inline-block">
+                                        <h6>احمد محمدی</h6>
+                                        <p class="text-muted m-b-0">زبان اسپانیایی</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>3 سال سابقه</td>
+                            <td>دی 1400</td>
+                            <td class="text-right">
+                                <label class="badge badge-light-success">
+                                    بالا
+                                </label>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- project ,team member end -->
+
+    <!-- seo start -->
+    <div class="col-xl-4 col-md-12">
+        <div class="card bg-dark">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-6">
+                        <h3 class="text-c-yellow">1500</h3>
+                        <h6 class="text-white m-b-0">بازدید هقتگی سایت</h6>
+                    </div>
+                    <div class="col-6">
+                        <div class="row align-items-center">
+                            <div class="col-3 text-right">
+                                <i class="feather icon-trending-up text-success h3"></i>
+                            </div>
+                            <div class="col-9">
+                                <p class="text-white m-b-0 h5">20 % افزایش</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-4 col-md-12">
+        <div class="card bg-dark">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-6">
+                        <h3 class="text-c-yellow">47 %</h3>
+                        <h6 class="text-white m-b-0">نرخ کلیک سایت</h6>
+                    </div>
+                    <div class="col-6">
+                        <div class="row align-items-center">
+                            <div class="col-3 text-right">
+                                <i
+                                        class="feather icon-trending-down text-danger h3"
+                                ></i>
+                            </div>
+                            <div class="col-9">
+                                <p class="text-white m-b-0 h5">15 % کاهش</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-4 col-md-12">
+        <div class="card bg-dark">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-6">
+                        <h3 class="text-c-yellow">35 %</h3>
+                        <h6 class="text-white m-b-0">نرخ فروش دوره ها</h6>
+                    </div>
+                    <div class="col-6">
+                        <div class="row align-items-center">
+                            <div class="col-3 text-right">
+                                <i class="feather icon-trending-up text-success h3"></i>
+                            </div>
+                            <div class="col-9">
+                                <p class="text-white m-b-0 h5">13 % افزایش</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- seo end -->
+
+    <!-- Latest Customers start -->
+    <div class="col-lg-8 col-md-12">
+        <div class="card table-card review-card">
+            <div class="card-header borderless">
+                <h5>آخرین نظرات دانشجویان</h5>
+                <div class="card-header-left">
+                    <div class="btn-group card-option">
+                        <button
+                                type="button"
+                                class="btn dropdown-toggle"
+                                data-toggle="dropdown"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                        >
+                            <i class="feather icon-more-horizontal"></i>
+                        </button>
+                        <ul
+                                class="list-unstyled card-option dropdown-menu dropdown-menu-left text-right"
+                        >
+                            <li class="dropdown-item minimize-card">
+                                <a href="#!">
+                          <span>
+                            <i class="feather icon-minus"></i>
+                            بستن
+                          </span>
+                                    <span style="display: none">
+                            <i class="feather icon-plus"></i>
+                            باز کردن
+                          </span>
+                                </a>
+                            </li>
+                            <li class="dropdown-item reload-card">
+                                <a href="#!">
+                          <span>
+                            <i class="feather icon-refresh-cw"></i>
+                            بارگذاری مجدد
+                          </span>
+                                </a>
+                            </li>
+                            <li class="dropdown-item close-card">
+                                <a href="#!">
+                          <span>
+                            <i class="feather icon-trash"></i>
+                            حذف کردن
+                          </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="review-block">
+                    <div class="row">
+                        <div class="col-sm-auto p-l-0">
+                            <img
+                                    src="assets/images/user/avatar-2.jpg"
+                                    alt="user image"
+                                    class="img-radius profile-img cust-img m-b-15"
+                            />
+                        </div>
+                        <div class="col">
+                            <h6 class="m-b-15">
+                                رضا هاشمی
+                                <span class="float-left f-13 text-muted">
+                          2 روز پیش
+                        </span>
+                            </h6>
+                            <a href="#!"
+                            ><i class="feather icon-star-on f-18 text-c-yellow"></i
+                            ></a>
+                            <a href="#!"
+                            ><i class="feather icon-star-on f-18 text-c-yellow"></i
+                            ></a>
+                            <a href="#!"
+                            ><i class="feather icon-star-on f-18 text-c-yellow"></i
+                            ></a>
+                            <a href="#!"
+                            ><i class="feather icon-star-on f-18 text-c-yellow"></i
+                            ></a>
+                            <a href="#!"
+                            ><i class="feather icon-star f-18 text-muted"></i
+                            ></a>
+                            <p class="m-t-15 m-b-15 text-muted">
+                                سلام با تشکر از دوره خوبتون مدرس خیلی به مطالب مسلط هست،
+                                و فن بیان عالی دارن با تشکر از سایت
+                            </p>
+                            <a href="#!" class="m-l-30 text-muted">
+                                <i class="feather icon-thumbs-up m-r-15"></i>
+                            </a>
+                            <a href="#!"
+                            ><i class="feather icon-heart text-c-red m-r-15"></i
+                            ></a>
+                            <a href="#!"
+                            ><i class="feather icon-edit text-muted"></i
+                            ></a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-auto p-l-0">
+                            <img
+                                    src="assets/images/user/avatar-4.jpg"
+                                    alt="user image"
+                                    class="img-radius profile-img cust-img m-b-15"
+                            />
+                        </div>
+                        <div class="col">
+                            <h6 class="m-b-15">
+                                حسین گرجی
+                                <span class="float-left f-13 text-muted">
+                          3 روز پیش
+                        </span>
+                            </h6>
+                            <a href="#!"
+                            ><i class="feather icon-star-on f-18 text-c-yellow"></i
+                            ></a>
+                            <a href="#!"
+                            ><i class="feather icon-star f-18 text-muted"></i
+                            ></a>
+                            <a href="#!"
+                            ><i class="feather icon-star f-18 text-muted"></i
+                            ></a>
+                            <a href="#!"
+                            ><i class="feather icon-star f-18 text-muted"></i
+                            ></a>
+                            <a href="#!"
+                            ><i class="feather icon-star f-18 text-muted"></i
+                            ></a>
+                            <p class="m-t-15 m-b-15 text-muted">
+                                سلام اصلا از این دوره رضایت ندارم مدرس اصلا مطالب دوره
+                                رو بلد نیست
+                            </p>
+                            <a href="#!" class="m-l-30 text-muted">
+                                <i class="feather icon-thumbs-up m-r-15"></i>
+                            </a>
+                            <a href="#!"
+                            ><i class="feather icon-heart text-c-red m-r-15"></i
+                            ></a>
+                            <a href="#!"
+                            ><i class="feather icon-edit text-muted"></i
+                            ></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-right m-r-20">
+                    <a href="#!" class="b-b-primary text-primary">
+                        نمایش همه کامنت ها
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="card p-4">
+            <div class="row align-items-center">
+                <div class="col-12">
+                    <div
+                            class="card bg-dark mb-0 rounded-bottom-left-0 rounded-bottom-right-0 border-bottom border-secondary"
+                    >
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-xl-3 col-sm-12 py-2">
+                                    <a href="#" class="row align-items-center px-2 mr-1">
+                                        <h5 class="text-white">دوره ها</h5>
+                                        <h5 class="text-white m-b-0 text-center mr-1">
+                                            <i class="feather icon-arrow-left"></i>
+                                        </h5>
+                                    </a>
+                                </div>
+                                <div class="col-xl-3 col-sm-12 py-2">
+                                    <a href="#" class="row align-items-center px-2 mr-1">
+                                        <h5 class="text-white">کاربران سایت</h5>
+                                        <h5 class="text-white m-b-0 text-center mr-1">
+                                            <i class="feather icon-arrow-left"></i>
+                                        </h5>
+                                    </a>
+                                </div>
+                                <div class="col-xl-3 col-sm-12 py-2">
+                                    <a href="#" class="row align-items-center px-2 mr-1">
+                                        <h5 class="text-white">دسته بندی ها</h5>
+                                        <h5 class="text-white m-b-0 text-center mr-1">
+                                            <i class="feather icon-arrow-left"></i>
+                                        </h5>
+                                    </a>
+                                </div>
+                                <div class="col-xl-3 col-sm-12 py-2">
+                                    <a href="#" class="row align-items-center px-2 mr-1">
+                                        <h5 class="text-white">پست ها</h5>
+                                        <h5 class="text-white m-b-0 text-center mr-1">
+                                            <i class="feather icon-arrow-left"></i>
+                                        </h5>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-12">
+                    <div
+                            class="card bg-dark mb-0 rounded-top-left-0 rounded-top-right-0 border-top border-secondary"
+                    >
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-xl-3 col-sm-12 py-2">
+                                    <a href="#" class="row align-items-center px-2 mr-1">
+                                        <h5 class="text-white">کامنت ها</h5>
+                                        <h5 class="text-white m-b-0 text-center mr-1">
+                                            <i class="feather icon-arrow-left"></i>
+                                        </h5>
+                                    </a>
+                                </div>
+                                <div class="col-xl-3 col-sm-12 py-2">
+                                    <a href="#" class="row align-items-center px-2 mr-1">
+                                        <h5 class="text-white">بنر ها</h5>
+                                        <h5 class="text-white m-b-0 text-center mr-1">
+                                            <i class="feather icon-arrow-left"></i>
+                                        </h5>
+                                    </a>
+                                </div>
+                                <div class="col-xl-3 col-sm-12 py-2">
+                                    <a href="#" class="row align-items-center px-2 mr-1">
+                                        <h5 class="text-white">منو ها</h5>
+                                        <h5 class="text-white m-b-0 text-center mr-1">
+                                            <i class="feather icon-arrow-left"></i>
+                                        </h5>
+                                    </a>
+                                </div>
+                                <div class="col-xl-3 col-sm-12 py-2">
+                                    <a href="#" class="row align-items-center px-2 mr-1">
+                                        <h5 class="text-white">تنظیمات سایت</h5>
+                                        <h5 class="text-white m-b-0 text-center mr-1">
+                                            <i class="feather icon-arrow-left"></i>
+                                        </h5>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-12">
+        <div class="card chat-card">
+            <div class="card-header">
+                <h5>راه های ارتباطی سایت</h5>
+                <div class="card-header-left">
+                    <div class="btn-group card-option">
+                        <button
+                                type="button"
+                                class="btn dropdown-toggle"
+                                data-toggle="dropdown"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                        >
+                            <i class="feather icon-more-horizontal"></i>
+                        </button>
+                        <ul
+                                class="list-unstyled card-option dropdown-menu dropdown-menu-left text-right"
+                        >
+                            <li class="dropdown-item minimize-card">
+                                <a href="#!">
+                          <span>
+                            <i class="feather icon-minus"></i>
+                            بستن
+                          </span>
+                                    <span style="display: none">
+                            <i class="feather icon-plus"></i>
+                            باز کردن
+                          </span>
+                                </a>
+                            </li>
+                            <li class="dropdown-item reload-card">
+                                <a href="#!">
+                          <span>
+                            <i class="feather icon-refresh-cw"></i>
+                            بارگذاری مجدد
+                          </span>
+                                </a>
+                            </li>
+                            <li class="dropdown-item close-card">
+                                <a href="#!">
+                          <span>
+                            <i class="feather icon-trash"></i>
+                            حذف کردن
+                          </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row m-b-20 received-chat align-items-center">
+                    <div class="col-auto px-2 py-3">
+                        <i
+                                class="feather icon-facebook bg-facebook border border-dark text-white f-20 img-radius p-3"
+                        ></i>
+                    </div>
+                    <div class="col">
+                        <a href="#" class="m-b-0 text-facebook h5"> فیس بوک </a>
+                    </div>
+                </div>
+                <div class="row m-b-20 received-chat align-items-center">
+                    <div class="col-auto px-2 py-3">
+                        <i
+                                class="feather icon-instagram bg-dribbble border border-dark text-white f-20 img-radius p-3"
+                        ></i>
+                    </div>
+                    <div class="col">
+                        <a href="#" class="m-b-0 text-dribbble h5"> اینستاگرام </a>
+                    </div>
+                </div>
+                <div class="row m-b-20 received-chat align-items-center">
+                    <div class="col-auto px-2 py-3">
+                        <i
+                                class="feather icon-twitter bg-twitter border border-dark text-white f-20 img-radius p-3"
+                        ></i>
+                    </div>
+                    <div class="col">
+                        <a href="#" class="m-b-0 text-twitter h5"> تویتر </a>
+                    </div>
+                </div>
+                <div class="row m-b-20 received-chat align-items-center">
+                    <div class="col-auto px-2 py-3">
+                        <i
+                                class="feather icon-at-sign bg-googleplus border border-dark text-white f-20 img-radius p-3"
+                        ></i>
+                    </div>
+                    <div class="col">
+                        <a href="#" class="m-b-0 text-googleplus h5"> ایمیل </a>
+                    </div>
+                </div>
+                <div class="row m-b-20 received-chat align-items-center">
+                    <div class="col-auto px-2 py-3">
+                        <i
+                                class="feather icon-phone-call bg-c-purple border border-dark text-white f-20 img-radius p-3"
+                        ></i>
+                    </div>
+                    <div class="col">
+                        <a href="#" class="m-b-0 text-c-purple h5"> شماره تماس </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card user-card2">
+            <div class="card-body text-center">
+                <h6 class="m-b-15">وضعیت سایت</h6>
+                <div class="risk-rate">
+                    <span><b> 5 </b></span>
+                </div>
+                <h6 class="m-b-10 m-t-10">متعادل</h6>
+                <a href="#!" class="text-c-green b-b-success">
+                    تغییر وضعیت سایت
+                </a>
+            </div>
+            <button class="btn btn-success btn-block">
+                دانلود گزارش کلی سایت
+            </button>
+        </div>
+    </div>
+    <!-- Latest Customers end -->
+{% endblock %}
+

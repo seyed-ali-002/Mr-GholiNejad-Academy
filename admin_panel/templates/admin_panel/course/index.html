@@ -1,0 +1,163 @@
+{% extends 'admin_layout/header-nav-admin.html' %}
+{% load humanize %}
+{% load jalali_tags %}
+
+{% block title %}
+    دوره های سایت
+{% endblock %}
+
+{% block bread_crumb_page %}
+    دوره ها
+{% endblock %}
+
+{% block content %}
+    <div class="row align-items-center justify-content-between px-3">
+        <h5>
+            دوره های سایت
+        </h5>
+        <a href="{% url 'admin-panel-course-add' %}" class="btn btn-success">برگزاری دوره جدید</a>
+    </div>
+    <br>
+    <table class="table table-hover text-center table-responsive">
+        <thead>
+        <tr>
+            <th>
+                <h5>
+                    آیدی
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    نام دوره
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    دسته بندی
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    توضیحات
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    سطح دوره
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    مدرس
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    قیمت
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تعداد دانشجو
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    ظرفیت
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تعداد ویدیو
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تعداد کامنت
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تاریخ شروع
+                </h5>
+            </th>
+            <th>
+                <h5>
+                    تنظیمات
+                </h5>
+            </th>
+        </tr>
+        </thead>
+        <tbody class="bg-white">
+        {% for course in courses %}
+            <tr class="border-bottom">
+                <td>
+                    <a href="{% url 'course-detail' course.slug %}" class="h5">
+                        {{ course.id }}
+                    </a>
+                </td>
+                <td>
+                    {{ course.title }}
+                </td>
+                <td>
+                    {{ course.category }}
+                </td>
+                <td>
+                    {{ course.description|truncatechars:30 }}
+                </td>
+                <td>
+                    {% if course.level == 'مقدماتی' %}
+                        <p class="bg-dark btn text-success">
+                            مقدماتی
+                        </p>
+                    {% elif course.level == 'متوسط' %}
+                        <p class="bg-dark btn text-warning">
+                            متوسط
+                        </p>
+                    {% elif course.level == 'پیشرفته' %}
+                        <p class="bg-dark btn text-danger">
+                            پیشرفته
+                        </p>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if course.teacher %}
+                        {{ course.teacher }}
+                    {% else %}
+                        محمد قلی نژاد
+                    {% endif %}
+                </td>
+                <td>
+                    {% if course.price == 0 %}
+                        رایگان
+                    {% else %}
+                        {{ course.price|floatformat:1|intcomma|cut:'.0' }} تومان
+                    {% endif %}
+
+                </td>
+                <td>
+                    {{ course.students.count }}
+                </td>
+                <td>
+                    {{ course.total_number_of_students }} نفر
+                </td>
+                <td>
+                    {{ course.videos.count }}
+                </td>
+                <td>
+                    {{ course.course_comments.count }}
+                </td>
+                <td>
+                    {{ course.started_at.date|to_jalali }}
+                </td>
+                <td>
+                    <a href="{% url 'admin-panel-course-edit' course.id %}" class="btn-primary btn">ویرایش</a>
+                    <a href="{% url 'admin-panel-course-delete' course.id %}" class="btn btn-outline-danger">حذف</a>
+                </td>
+            </tr>
+        {% endfor %}
+
+
+        </tbody>
+    </table>
+{% endblock %}

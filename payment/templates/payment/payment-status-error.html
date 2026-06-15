@@ -1,0 +1,47 @@
+{% extends 'layout/header-footer.html' %}
+
+{% block title %}
+    جزییات پرداخت - ناموفق 101
+{% endblock %}
+
+{% block bread_crumb_page %}
+    جزییات پرداخت
+{% endblock %}
+
+{% block bread_crumb_title %}
+    پرداخت ناموفق
+{% endblock %}
+
+{% block content %}
+    <main id="main">
+        <!-- End Breadcrumbs Section -->
+        <section class="inner-page m-5 text-center">
+            <div class="alert alert-danger text-center p-4">
+                <h3 class="">
+                    پرداخت ناموفق
+                    <i class="fa fa-close"></i>
+                </h3>
+                <hr>
+                <h5 class="text-danger">
+                    کد پیگیری :
+                    {% if ref_id %}
+                        {{ ref_id }}
+                    {% else %}
+                        ---
+                    {% endif %}
+                </h5>
+                <p>
+                    <i class="fa fa-bug"></i>
+                    در صورت کسر وجه از حساب شما
+                    <b>طی 72 ساعت</b>
+                    مبلغ مورد نظر بازگشت داده می‌شود
+                    <i class="fa fa-wifi"></i>
+                </p>
+            </div>
+            <a href="{% url 'user-profile' %}" class="btn btn-warning my-2">
+                بازگشت به پنل کاربری
+                <i class="fa fa-arrow-left"></i>
+            </a>
+        </section>
+    </main>
+{% endblock %}

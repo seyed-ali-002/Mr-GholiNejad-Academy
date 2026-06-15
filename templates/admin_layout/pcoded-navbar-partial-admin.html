@@ -1,0 +1,293 @@
+{% load static %}
+<nav class="pcoded-navbar menu-light">
+    <div class="navbar-wrapper">
+        <div class="navbar-content scroll-div">
+            {# user profile #}
+            <ul class="nav pcoded-inner-navbar">
+                <li class="nav-item pcoded-menu-caption">
+                    <label> پروفایل کاربری </label>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'user-profile' %}" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-user"></i
+                ></span>
+                        <span class="pcoded-mtext"> پروفایل کاربری </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'user-profile-edit' user.id %}" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-edit"></i
+                ></span>
+                        <span class="pcoded-mtext"> ویرایش پروفایل </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'user-profile-basket' %}" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-shopping-cart"></i
+                ></span>
+                        <span class="pcoded-mtext"> سبد خرید </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'user-profile-courses' %}" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-cast"></i
+                ></span>
+                        <span class="pcoded-mtext"> دوره های خریداری شده </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'tickets' %}" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-message-square"></i
+                ></span>
+                        <span class="pcoded-mtext"> تیکت های من </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'logout' %}" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-log-out"></i
+                ></span>
+                        <span class="pcoded-mtext"> خروج </span>
+                    </a>
+                </li>
+            </ul>
+            {# admin panel #}
+            {% if user.permission == 'admin' %}
+                <ul class="nav pcoded-inner-navbar">
+                    <li class="nav-item pcoded-menu-caption">
+                        <label> پنل ادمین </label>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin/" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-user-x"></i
+                ></span>
+                            <span class="pcoded-mtext"> پنل ادمین (قدیمی) </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-home"></i
+                ></span>
+                            <span class="pcoded-mtext"> داشبورد </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'admin-panel-category' %}" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-align-center"></i
+                ></span>
+                            <span class="pcoded-mtext"> دسته بندی ها </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'admin-panel-courses' %}" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-airplay"></i
+                ></span>
+                            <span class="pcoded-mtext"> دوره ها </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'admin-panel-posts' %}" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-file-text"></i
+                ></span>
+                            <span class="pcoded-mtext"> پست ها </span>
+                        </a>
+                    </li>
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#!" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-message-circle"></i
+                ></span>
+                            <span class="pcoded-mtext"> گفتگو ها </span>
+                        </a>
+                        <ul class="pcoded-submenu">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                <span class="pcoded-micon"
+                                ><i class="feather icon-user-check"></i
+                                ></span>
+                                    <span class="pcoded-mtext"> نظرات پست ها </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                <span class="pcoded-micon"
+                                ><i class="feather icon-user-check"></i
+                                ></span>
+                                    <span class="pcoded-mtext"> نظرات دوره ها </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-message-square"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> ارتباط با ما </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-message-square"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> تیکت ها </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-star"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> رضایت از دوره </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-file-plus"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> درخواست دوره </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#!" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-video"></i
+                ></span>
+                            <span class="pcoded-mtext"> محتوا </span>
+                        </a>
+                        <ul class="pcoded-submenu">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                <span class="pcoded-micon"
+                                ><i class="feather icon-navigation"></i
+                                ></span>
+                                    <span class="pcoded-mtext"> اعلان ها </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-image"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> تصاویر </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-anchor"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> بنر ها </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-video"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> ویدیو ها </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-users"></i
+                ></span>
+                            <span class="pcoded-mtext"> کاربران </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-shopping-cart"></i
+                ></span>
+                            <span class="pcoded-mtext"> سبد های خرید </span>
+                        </a>
+                    </li>
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#!" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-settings"></i
+                ></span>
+                            <span class="pcoded-mtext"> تنظیمات </span>
+                        </a>
+                        <ul class="pcoded-submenu">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                <span class="pcoded-micon"
+                                ><i class="feather icon-info"></i
+                                ></span>
+                                    <span class="pcoded-mtext"> درباره ما </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                <span class="pcoded-micon"
+                                ><i class="feather icon-user-check"></i
+                                ></span>
+                                    <span class="pcoded-mtext"> تیم </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-printer"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> اسلایدر صفحه اصلی </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-menu"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> منو ها </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-bar-chart-2"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> آمار صفحه اصلی </span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                            <span class="pcoded-micon"
+                            ><i class="feather icon-settings"></i
+                            ></span>
+                                    <span class="pcoded-mtext"> تنظیمات سایت </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="" class="nav-link">
+                <span class="pcoded-micon"
+                ><i class="feather icon-user"></i
+                ></span>
+                            <span class="pcoded-mtext"> درخواست های ادمینی </span>
+                        </a>
+                    </li>
+                </ul>
+            {% endif %}
+
+
+        </div>
+    </div>
+</nav>

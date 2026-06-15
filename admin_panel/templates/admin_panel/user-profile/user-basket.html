@@ -1,0 +1,122 @@
+{% extends 'admin_layout/header-nav-admin.html' %}
+{% load humanize %}
+{% load jalali_tags %}
+
+{% block title %}
+    سبد خرید کاربر
+{% endblock %}
+
+{% block bread_crumb_page %}
+    سبد خرید
+{% endblock %}
+
+{% block content %}
+    <div class="col-sm-12">
+        <div class="card-header">
+            <div class="card-header-left">
+                <div class="btn-group card-option">
+                    <button
+                            type="button"
+                            class="btn dropdown-toggle"
+                            data-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                    >
+                        <i class="feather icon-more-horizontal"></i>
+                    </button>
+                    <ul
+                            class="list-unstyled card-option dropdown-menu dropdown-menu-left text-right"
+                    >
+                        <li class="dropdown-item minimize-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-minus"></i>
+                            بستن
+                          </span>
+                                <span style="display: none">
+                            <i class="feather icon-plus"></i>
+                            باز کردن
+                          </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item reload-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-refresh-cw"></i>
+                            بارگذاری مجدد
+                          </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item close-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-trash"></i>
+                            حذف کردن
+                          </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <h5>لیست سبد های خرید</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 text-center">
+                    <thead>
+                    <tr>
+                        <th>شماره</th>
+                        <th>وضعیت پرداخت</th>
+                        <th>تعداد دوره</th>
+                        <th>دوره ها</th>
+                        <th>مبلغ نهایی خرید</th>
+                        <th>تاریخ پرداخت</th>
+                        <th>عملیات پرداخت</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            {% if order.is_paid %}
+                                <td class="text-success">پرداخت شده</td>
+                            {% else %}
+                                <td class="text-danger">پرداخت نشده</td>
+                            {% endif %}
+                            <td>{{ order.orderdetail_set.count }}</td>
+                            <td>
+                                {% if order.orderdetail_set.count == 1 %}
+                                    {{ order.orderdetail_set.first.course.title }}
+                                {% else %}
+                                    {% for order_detail in order.orderdetail_set.all %}
+                                        {{ order_detail.course.title }} /
+                                    {% endfor %}
+                                {% endif %}
+
+
+                            </td>
+                            <td>{{ order.calculate_total_price|floatformat:1|intcomma|cut:'.0' }}</td>
+                            <td>{{ order.payment_date|to_jalali:'14%y/%m/%d' }}</td>
+                            <td>
+                                {% if order.is_paid %}
+                                    پرداخت شده
+                                {% else %}
+                                    <a class="btn btn-outline-danger" href="{% url 'delete-order' %}">
+                                        حذف
+                                    </a>
+                                    <a class="btn btn-primary" href="{% url 'request-payment' %}">
+                                        پرداخت
+                                    </a>
+                                {% endif %}
+
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

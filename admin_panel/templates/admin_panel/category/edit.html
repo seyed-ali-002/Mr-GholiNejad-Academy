@@ -1,0 +1,33 @@
+{% extends 'admin_layout/header-nav-admin.html' %}
+{% load widget_tweaks %}
+
+{% block title %}
+    ویرایش دسته بندی
+{% endblock %}
+
+{% block bread_crumb_page %}
+    ویرایش دسته بندی
+{% endblock %}
+
+{% block content %}
+    <div class="row align-items-center justify-content-between px-3">
+        <h5>
+            ویرایش دسته بندی {{ category.name }}
+        </h5>
+    </div>
+    <br>
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="row">
+            {% for field in form %}
+                <div class="form-group col-xl-5">
+                    <label for="id_{{ field.name }}" class="floating-label">{{ field.label }}</label>
+                    {% render_field field class="form-control" %}
+                </div>
+            {% endfor %}
+            <div class="form-group col-xl-2">
+                <input type="submit" class="btn btn-primary" value="ویرایش دسته بندی">
+            </div>
+        </div>
+    </form>
+{% endblock %}

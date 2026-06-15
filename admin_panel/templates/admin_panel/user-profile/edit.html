@@ -1,0 +1,112 @@
+{% extends 'admin_layout/header-nav-admin.html' %}
+{% load thumbnail %}
+
+{% block title %}
+    ویرایش پروفایل
+{% endblock %}
+
+{% block bread_crumb_page %}
+    ویرایش پروفایل
+{% endblock %}
+{% block bread_crumb_title %}
+    {{ user.get_full_name }}
+{% endblock %}
+
+{% block content %}
+
+    <div class="col-sm-12">
+        <div class="card-header">
+            <div class="card-header-left">
+                <div class="btn-group card-option">
+                    <button
+                            type="button"
+                            class="btn dropdown-toggle"
+                            data-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                    >
+                        <i class="feather icon-more-horizontal"></i>
+                    </button>
+                    <ul
+                            class="list-unstyled card-option dropdown-menu dropdown-menu-left text-right"
+                    >
+                        <li class="dropdown-item minimize-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-minus"></i>
+                            بستن
+                          </span>
+                                <span style="display: none">
+                            <i class="feather icon-plus"></i>
+                            باز کردن
+                          </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item reload-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-refresh-cw"></i>
+                            بارگذاری مجدد
+                          </span>
+                            </a>
+                        </li>
+                        <li class="dropdown-item close-card">
+                            <a href="#!">
+                          <span>
+                            <i class="feather icon-trash"></i>
+                            حذف کردن
+                          </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <h5>ویرایش اطلاعات کاربری</h5>
+        </div>
+        <div class="card-body p-0">
+            <form action="" enctype="multipart/form-data" method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    {% if field.name == 'profile' %}
+                        {% thumbnail user.profile '100x100' as user_image %}
+                            <img
+                                    src="{{ user_image.url }}"
+                                    class="img-rounded mx-5 my-3 wid-90 align-top"
+                                    alt="{{ user }}"
+                            />
+                        {% empty %}
+                            didn't load ...
+                        {% endthumbnail %}
+                        <div class="form-group col-xl-5 my-2">
+                            <label for="{{ field.name }}" class="form-label">{{ field.label }}</label>
+                            <input
+                                    type="file"
+                                    name="{{ field.name }}"
+                                    class="form-control"
+                                    id="{{ field.name }}"
+                            />
+                        </div>
+                    {% else %}
+                        <div class="form-group col-xl-5 my-4">
+                            <label for="{{ field.name }}" class="floating-label">{{ field.label }}</label>
+                            <input
+                                    type="text"
+                                    value="{{ field.value }}"
+                                    name="{{ field.name }}"
+                                    class="form-control"
+                                    id="{{ field.name }}"
+                            />
+                        </div>
+                    {% endif %}
+
+                {% endfor %}
+                <div class="form-group col-xl-2 my-4">
+                    <button class="btn btn-primary" type="submit">
+                        ویرایش اطلاعات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
